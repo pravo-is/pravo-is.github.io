@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практикум к лекции 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study companion to a printed law textbook
+   IDEA a workbook page of the book itself: white page, book serif, thin purple line drawings like the book's figures
+   PICTURE the question card, with the object drawn large as a thin purple line icon
+   COLOUR white ground, ink #1A1A1A, purple #5B2A86 leads, lilac rules #DCCFEA; green and red only mark answers
+   TYPE Literata for titles and questions + IBM Plex Sans for buttons and labels
+   LAYOUT laptop: left column with title and the four tasks, card on the right; phone: title, task chips, card, options */
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#1A1A1A;--mut:#555B66;--acc:#5B2A86;--on:#FFFFFF;--soft:#F5F0FA;--line:#DCCFEA;--rule:#D0D3D9;--ok:#1D7348;--okbg:#EEF7F1;--bad:#A8261E;--badbg:#FBEFEE}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15111A;--ink:#EEEAF3;--mut:#ABA3B6;--acc:#C7A6EC;--on:#15111A;--soft:#221A2B;--line:#3B3047;--rule:#2E2836;--ok:#74D3A3;--okbg:#14261C;--bad:#FF8E84;--badbg:#2C1716}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15111A;--ink:#EEEAF3;--mut:#ABA3B6;--acc:#C7A6EC;--on:#15111A;--soft:#221A2B;--line:#3B3047;--rule:#2E2836;--ok:#74D3A3;--okbg:#14261C;--bad:#FF8E84;--badbg:#2C1716}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar-in{max-width:1120px;margin:0 auto;padding:12px max(16px,4vw);display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.bar b{color:var(--ink);font-weight:600}
+.bar .short{display:none}
+.bar .sp{flex:1}
+.bar .cnt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line)}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s ease}
+.wrap{max-width:1120px;margin:0 auto;padding:32px max(16px,4vw) 40px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}
+h1{font:600 clamp(28px,3.6vw,40px)/1.08 'Literata',Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lec{font:italic 400 16px/1.45 'Literata',Georgia,serif;color:var(--mut);margin:0 0 12px}
+.meta{font-size:14px;color:var(--mut);margin:0 0 22px}
+.steps{position:relative;display:grid;gap:8px}
+.step{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;cursor:pointer}
+.step:hover{background:var(--soft)}
+.step svg{width:24px;height:24px;flex:none;color:var(--acc)}
+.step .nm{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.step .st{display:block;font-size:13px;line-height:1.3;color:var(--mut)}
+.step.done .st{color:var(--ok)}
+.step[aria-current=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.lnk{background:none;border:0;padding:10px 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
+.side .lnk{margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.card.in{animation:rise .24s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.chead h2{font:600 21px/1.25 'Literata',Georgia,serif;margin:0}
+.cnt{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptrack{height:4px;border-radius:2px;background:var(--line);margin:12px 0 14px;overflow:hidden}
+.ptrack i{display:block;height:100%;background:var(--acc);transition:width .3s ease}
+.hint{font-size:15px;color:var(--mut);margin:0 0 16px;max-width:64ch}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:20px 0 22px;border-top:1px solid var(--line)}
+.pic{width:92px;height:92px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--acc)}
+.pic svg{width:50px;height:50px}
+.q{font:400 clamp(19px,2.3vw,23px)/1.4 'Literata',Georgia,serif;margin:0;text-wrap:pretty}
+.opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;line-height:1.3;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt .ot{flex:1}
+.opt .mk{width:22px;height:22px;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.ok .mk{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:inset 0 0 0 1px var(--bad)}
+.opt.bad .mk{color:var(--bad)}
+.opt.dim{opacity:.55}
+.k{display:none;place-items:center;width:24px;height:24px;flex:none;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--mut)}
+@media (hover:hover) and (pointer:fine){.k{display:inline-grid}}
+.opt:focus-visible,.step:focus-visible,.btn:focus-visible,.lnk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin-top:16px;padding:14px 16px;border:1px solid;border-radius:10px}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.fb .t{display:flex;align-items:center;gap:8px;font-weight:600}
+.fb .t svg{width:20px;height:20px}
+.fb.ok .t{color:var(--ok)}
+.fb.bad .t{color:var(--bad)}
+.fb p{margin:6px 0 0;font:400 16px/1.55 'Literata',Georgia,serif}
+.fb .ca{font-weight:600}
+.ref{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mut);margin-top:10px}
+.ref svg{width:18px;height:18px;flex:none;color:var(--acc);margin-top:1px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border:1px solid var(--acc);border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn svg{width:20px;height:20px;flex:none}
+.big{font:600 clamp(46px,7vw,64px)/1 'Literata',Georgia,serif;letter-spacing:-.02em;color:var(--acc);margin:22px 0 8px}
+.big span{font:400 18px/1.2 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:0;color:var(--mut)}
+h3{font-size:17px;font-weight:600;margin:26px 0 4px}
+.mist,.refs{list-style:none;margin:0;padding:0}
+.mist li{padding:14px 0;border-top:1px solid var(--line)}
+.mist li:first-child{border-top:0}
+.mist p{margin:0}
+.mq{font:400 17px/1.45 'Literata',Georgia,serif;margin-bottom:6px!important}
+.ya,.ra{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.4;margin-top:4px!important}
+.ya svg,.ra svg{width:18px;height:18px;flex:none;margin-top:1px}
+.ya{color:var(--bad)}
+.ra{color:var(--ok)}
+.mr{font-size:15px;color:var(--mut);margin-top:6px!important}
+.rows{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rn{display:flex;align-items:center;gap:10px;font-weight:500}
+.rn svg{width:20px;height:20px;flex:none;color:var(--acc)}
+.rv{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.rb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rb i{display:block;height:100%;background:var(--acc)}
+.refs li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.refs li:first-child{border-top:0}
+.refs svg{width:18px;height:18px;flex:none;color:var(--acc);margin-top:2px}
+.refs em{display:block;font-style:normal;color:var(--mut);font-size:14px}
+.foot{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw) 36px;font-size:13px;line-height:1.5;color:var(--mut)}
+@media (max-width:860px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:20px}
+.meta{margin-bottom:14px}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 calc(-1 * max(16px,4vw));padding:2px max(16px,4vw) 6px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:none;width:auto;min-width:176px;scroll-snap-align:start}
+.side .lnk{display:none}
+}
+@media (max-width:560px){
+.bar .full{display:none}
+.bar .short{display:inline}
+h1{font-size:26px}
+.lec{font-size:15px;margin-bottom:8px}
+.meta .more{display:none}
+.chead h2{font-size:19px}
+.hint{font-size:14px;margin-bottom:12px}
+.item{gap:14px;padding:14px 0 16px}
+.pic{width:60px;height:60px}
+.pic svg{width:34px;height:34px}
+.q{font-size:18px}
+.btn{flex:1 1 auto}
+}
+@media (max-width:359px){.opts.c2{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:700px){.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.card.in{animation:none}.track i,.ptrack i{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="bar-in"><b class="full">Право интеллектуальной собственности</b><b class="short">ПИС</b><span>Лекция № 1</span><span class="sp"></span><span class="cnt" id="cnt">Ответов: 0 из 36</span></div>
+<div class="track"><i id="trk"></i></div>
+</header>
+<div class="wrap">
+<aside class="side">
+<h1>Практикум к лекции № 1</h1>
+<p class="lec">Общие положения права интеллектуальной собственности: понятие, система, объекты и субъекты</p>
+<p class="meta">Четыре задания, 36 карточек, около 15 минут.<span class="more"> После каждого ответа вы увидите объяснение и раздел лекции, который стоит перечитать.</span></p>
+<nav class="steps" id="steps" aria-label="Задания"></nav>
+<button class="lnk" id="reset" type="button"><span>Начать всё заново</span></button>
+</aside>
+<main class="card" id="main"></main>
+</div>
+<footer class="foot">Практикум к учебному пособию «Право интеллектуальной собственности» (Әлімов О.Т., Мороз С.П., 2026). Ответы сохраняются только в этом браузере и никуда не отправляются.</footer>
+<script>
+{
+const IC={"arrow-left":"<path d=\"m12 19-7-7 7-7\"/> <path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/>","audio-lines":"<path d=\"M2 10v3\"/> <path d=\"M6 6v11\"/> <path d=\"M10 3v18\"/> <path d=\"M14 8v7\"/> <path d=\"M18 5v13\"/> <path d=\"M22 10v3\"/>","award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>","book":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","book-open":"<path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","book-open-text":"<path d=\"M12 5v16\"/> <path d=\"M16 13h2\"/> <path d=\"M16 9h2\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/> <path d=\"M6 13h2\"/> <path d=\"M6 9h2\"/>","brain":"<path d=\"M12 18V5\"/> <path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/> <path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/> <path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/> <path d=\"M18 18a4 4 0 0 0 2-7.465\"/> <path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/> <path d=\"M6 18a4 4 0 0 1-2-7.465\"/> <path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","building-2":"<path d=\"M10 12h4\"/> <path d=\"M10 8h4\"/> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","calendar-days":"<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M8 13h.01\"/> <path d=\"M12 13h.01\"/> <path d=\"M16 13h.01\"/> <path d=\"M8 17h.01\"/> <path d=\"M12 17h.01\"/> <path d=\"M16 17h.01\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","chef-hat":"<path d=\"M10 11v5\"/> <path d=\"M14 11v5\"/> <path d=\"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/> <path d=\"M6 16h12\"/>","code-xml":"<path d=\"m18 16 4-4-4-4\"/> <path d=\"m6 8-4 4 4 4\"/> <path d=\"m14.5 4-5 16\"/>","coffee":"<path d=\"M10 2v2\"/> <path d=\"M14 2v2\"/> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/> <path d=\"M6 2v2\"/>","cpu":"<path d=\"M12 20v2\"/> <path d=\"M12 2v2\"/> <path d=\"M17 20v2\"/> <path d=\"M17 2v2\"/> <path d=\"M2 12h2\"/> <path d=\"M2 17h2\"/> <path d=\"M2 7h2\"/> <path d=\"M20 12h2\"/> <path d=\"M20 17h2\"/> <path d=\"M20 7h2\"/> <path d=\"M7 20v2\"/> <path d=\"M7 2v2\"/> <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/> <rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>","disc-3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/> <path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\"/>","disc-album":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <circle cx=\"12\" cy=\"12\" r=\"5\"/> <path d=\"M12 12h.01\"/>","droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/> <path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/> <path d=\"M2 12h20\"/>","graduation-cap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/> <path d=\"M9 18h6\"/> <path d=\"M10 22h4\"/>","list-checks":"<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>","mic-vocal":"<path d=\"m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\"/> <path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5\"/> <circle cx=\"16\" cy=\"7\" r=\"5\"/>","music":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/> <circle cx=\"18\" cy=\"16\" r=\"3\"/> <circle cx=\"6\" cy=\"19\" r=\"3\"/>","paw-print":"<circle cx=\"11\" cy=\"4\" r=\"2\"/> <circle cx=\"18\" cy=\"8\" r=\"2\"/> <circle cx=\"20\" cy=\"16\" r=\"2\"/> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z\"/>","refrigerator":"<path d=\"M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z\"/> <path d=\"M5 10h14\"/> <path d=\"M15 7v6\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/>","scale":"<path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>","shapes":"<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/> <path d=\"M12 18h.01\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","usb":"<circle cx=\"10\" cy=\"7\" r=\"1\"/> <circle cx=\"4\" cy=\"20\" r=\"1\"/> <path d=\"M4.7 19.3 19 5\"/> <path d=\"m21 3-3 1 2 2Z\"/> <path d=\"M9.26 7.68 5 12l2 5\"/> <path d=\"m10 14 5 2 3.5-3.5\"/> <path d=\"m18 12 1-1 1 1-1 1Z\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/>","wheat":"<path d=\"M2 22 16 8\"/> <path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/> <path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/> <path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/> <path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4\"/> <path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/> <path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/> <path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/>","x":"<path d=\"M18 6 6 18\"/> <path d=\"m6 6 12 12\"/>"};
+const ico=(n,c='',w=1.8)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+const R={
+pon:'Раздел «Понятие и значение права интеллектуальной собственности»',
+pon1:'Раздел «Понятие и значение права интеллектуальной собственности», Фиг. 1',
+norm:'Раздел «Нормативно-правовая основа регулирования интеллектуальной собственности в Республике Казахстан»',
+obj:'Раздел «Объекты права интеллектуальной собственности»',
+s34:'Раздел 3.4 «Селекционные достижения»',
+s35:'Раздел 3.5 «Средства индивидуализации участников гражданского оборота, товаров и услуг»',
+s36:'Раздел 3.6 «Нетрадиционные объекты интеллектуальной собственности»',
+s41:'Раздел 4.1 «Автор как первоначальный субъект интеллектуальных прав»',
+s412:'Разделы 4.1 и 4.2 об авторе и правообладателе',
+s42:'Раздел 4.2 «Правообладатель и обладатель исключительных прав»',
+s43:'Раздел 4.3 «Субъекты смежных прав»',
+s44:'Раздел 4.4 «Организации по коллективному управлению имущественными правами»',
+s45:'Раздел 4.5 «Патентные поверенные»'
+};
+
+const RAW=[
+{id:'gruppy',nm:'Группы объектов',ttl:'К какой группе относится объект?',ic:'shapes',cols:'c2',
+hint:'Отнесите пример к одной из шести групп объектов интеллектуальной собственности, как на Фиг. 2 в лекции.',
+opts:['Авторское право','Смежные права','Промышленная собственность','Селекционные достижения','Средства индивидуализации','Нетрадиционные объекты'],
+items:[
+['book-open','Роман о жизни в ауле, который написала молодая писательница',0,'Литературное произведение относится к объектам авторского права (ст. 7 Закона об авторском праве и смежных правах). Охрана возникает в силу создания произведения, регистрация не нужна.',R.obj],
+['wheat','Новый сорт пшеницы, устойчивый к засухе',3,'Новые сорта растений относятся к селекционным достижениям. Для охраны сорт должен отвечать критериям отличимости, однородности и стабильности.',R.s34],
+['mic-vocal','Исполнение популярной песни певицей на концерте',1,'Исполнение произведения является объектом смежных прав (ст. 34 Закона об авторском праве и смежных правах). Сама песня при этом остаётся объектом авторского права.',R.obj],
+['tag','Обозначение на упаковке, по которому покупатели отличают чай одной компании от чая других производителей',4,'Это товарный знак. Он позволяет отличать товары одних лиц от однородных товаров других лиц и относится к средствам индивидуализации.',R.s35],
+['droplets','Новый способ очистки питьевой воды',2,'Это техническое решение, относящееся к способу, то есть возможное изобретение. Изобретения относятся к промышленной собственности: их охраняют после подачи заявки, экспертизы и государственной регистрации.',R.obj],
+['chef-hat','Секретная рецептура соуса, которую ресторан держит в тайне от конкурентов',5,'Это нераскрытая информация (ноу-хау). Она ценна, пока неизвестна третьим лицам, а её охрана держится прежде всего на конфиденциальности.',R.s36],
+['smartphone','Мобильное приложение для учёта семейных расходов',0,'Компьютерные программы прямо названы среди объектов авторского права в ст. 7 Закона об авторском праве и смежных правах.',R.obj],
+['paw-print','Новая порода овец, выведенная на племенной ферме',3,'Новые породы животных, как и новые сорта растений, относятся к селекционным достижениям.',R.s34],
+['refrigerator','Дизайн корпуса нового холодильника, который производитель хочет запатентовать',2,'Художественно-конструкторское решение, определяющее внешний вид изделия, является промышленным образцом. Это объект промышленной собственности.',R.obj],
+['cpu','Расположение элементов новой интегральной микросхемы и связей между ними',5,'Это топология интегральной микросхемы. Лекция относит её к нетрадиционным объектам интеллектуальной собственности.',R.s36],
+['disc-3','Первая звуковая запись песни, сделанная студией звукозаписи',1,'Фонограмма является объектом смежных прав (ст. 34 Закона об авторском праве и смежных правах). Права на неё принадлежат производителю фонограммы.',R.obj],
+['building-2','Название ТОО, под которым компания участвует в гражданском обороте',4,'Это фирменное наименование. Оно индивидуализирует коммерческую организацию как участника гражданского оборота.',R.s35]
+]},
+{id:'nositel',nm:'Носитель или произведение',ttl:'Носитель, произведение или идея?',ic:'layers',cols:'c3',
+hint:'Вспомните Фиг. 1: авторское право охраняет произведение в объективной форме, а не вещь, на которой оно записано, и не идею.',
+opts:['Материальный носитель','Произведение','Идея, метод или факт'],
+items:[
+['book','Бумажная книга, которую вы купили в магазине',0,'Книга является вещью, экземпляром, в котором выражено произведение. Покупатель получает право собственности на экземпляр, но не исключительные права на произведение.',R.pon1],
+['lightbulb','Замысел написать детектив, в котором преступником окажется сам рассказчик',2,'Это идея сюжета. Авторское право не распространяется на идеи как таковые: охраняется произведение в объективной форме, в которой идея выражена.',R.obj],
+['file-text','Текст романа, напечатанный в этой книге',1,'Текст является объективной формой выражения литературного произведения. Именно он охраняется авторским правом, на чём бы ни был напечатан.',R.obj],
+['usb','Флешка, на которую записана компьютерная программа',0,'Флешка является материальным носителем. Её владелец не получает исключительных прав на записанную программу.',R.pon],
+['brain','Метод запоминания иностранных слов с помощью карточек',2,'Методы и системы как таковые авторским правом не охраняются. Охраняется, например, конкретный текст учебника, в котором метод описан.',R.obj],
+['code-xml','Исходный код компьютерной программы',1,'Компьютерная программа является объектом авторского права (ст. 7 Закона об авторском праве и смежных правах), а код служит формой её выражения.',R.obj],
+['music','Мелодия песни, которую сочинил композитор',1,'Музыкальное произведение является объектом авторского права. Оно охраняется независимо от того, на каком носителе записано.',R.obj],
+['disc-album','Виниловая пластинка с записью этой песни',0,'Пластинка является вещью, носителем записи. Права на песню и на её запись существуют отдельно от права собственности на пластинку.',R.pon1],
+['calendar-days','Сведения о том, что День Независимости Казахстана отмечается 16 декабря',2,'Это факт. Факты как таковые авторским правом не охраняются и доступны всем. Охраняться может лишь творческое изложение, например текст статьи об этом.',R.obj]
+]},
+{id:'subekty',nm:'Кто здесь субъект',ttl:'Кто здесь субъект?',ic:'users',cols:'c1',at:[2,4,1,3,2],
+hint:'Короткие ситуации из жизни. Определите, кто есть кто.',
+items:[
+['smartphone','Студентка Айгерим написала мобильное приложение и по договору об отчуждении передала исключительное право на него IT-компании. Кто теперь автор программы и кто правообладатель?',['Автор: Айгерим, правообладатель: компания','Автор и правообладатель: компания','Автор и правообладатель: Айгерим','Автор: компания, правообладатель: Айгерим'],'Автором признаётся физическое лицо, творческим трудом которого создано произведение. Исключительное право можно передать по договору, но авторство при этом не переходит: исключительное право не следует отождествлять с авторством.',R.s412],
+['graduation-cap','Данияр написал научную статью. Тему ему подсказал научный руководитель, а лаборант помог оформить и распечатать текст. Кто автор статьи?',['Только Данияр','Данияр и научный руководитель','Данияр и лаборант','Все трое'],'Лица, оказавшие автору только техническую, организационную или консультационную помощь, авторами не признаются, если в их деятельности нет творческого вклада. Подсказанная тема является консультацией, а текст создал Данияр.',R.s41],
+['coffee','Кафе каждый день включает для посетителей популярные песни. Получить разрешение у каждого автора и исполнителя по отдельности почти невозможно. Кто поможет решить вопрос с вознаграждением правообладателям?',['Организация по коллективному управлению имущественными правами','Патентный поверенный','Организация эфирного вещания','Никто: музыку в кафе можно включать свободно'],'При публичном исполнении музыки получить разрешение у каждого правообладателя трудно. Организации по коллективному управлению собирают вознаграждение и распределяют его между правообладателями.',R.s44],
+['globe','Иностранная компания хочет получить в Казахстане охрану своего промышленного образца, но не может сама вести дела с казахстанским ведомством. Кто представит её интересы?',['Патентный поверенный','Организация по коллективному управлению правами','Производитель фонограмм','Автор промышленного образца'],'Патентные поверенные готовят заявки на объекты промышленной собственности и представляют заявителей перед государственными органами. Для иностранных лиц закон может требовать обязательного представительства через патентного поверенного.',R.s45],
+['audio-lines','Студия звукозаписи по своей инициативе и под свою ответственность впервые записала выступление музыкальной группы. Кем является студия?',['Производителем фонограммы','Исполнителем','Автором песен','Организацией эфирного вещания'],'Производитель фонограммы — лицо, взявшее на себя инициативу и ответственность за первую звуковую запись исполнения. Это самостоятельный субъект смежных прав наряду с исполнителями и организациями вещания.',R.s43]
+]},
+{id:'test',nm:'Итоговый тест',ttl:'Итоговый тест',ic:'list-checks',cols:'c1',at:[3,1,4,2,1,3,2,4,3,1],
+hint:'Десять вопросов по всей лекции, в каждом один верный ответ.',
+items:[
+['lightbulb','Что регулирует право интеллектуальной собственности?',['Отношения по созданию, использованию, передаче и защите прав на результаты интеллектуальной деятельности и средства индивидуализации','Отношения по поводу материальных вещей: купли-продажи, аренды и хранения имущества','Только договорные отношения авторов с издательствами и студиями звукозаписи','Порядок государственной регистрации товарных знаков и фирменных наименований'],'Право интеллектуальной собственности представляет собой совокупность норм об отношениях, связанных с созданием, приобретением, осуществлением, передачей и защитой прав на результаты интеллектуальной деятельности и средства индивидуализации.',R.pon],
+['lightbulb','Вы купили картину в галерее. Что к вам перешло?',['Право собственности на картину как вещь, но не исключительные права на произведение','Исключительные права на изображение, включая право его тиражировать','Авторство картины вместе с правом подписывать её своим именем','Право печатать изображение на футболках и продавать их'],'Право собственности на материальный носитель само по себе не означает приобретения исключительных прав на результат интеллектуальной деятельности.',R.pon1],
+['scale','Какой акт выполняет системообразующую функцию в регулировании интеллектуальной собственности в Казахстане?',['Гражданский кодекс Республики Казахстан','Патентный закон Республики Казахстан','Предпринимательский кодекс Республики Казахстан','Бернская конвенция'],'Общие положения об интеллектуальной собственности закреплены в Гражданском кодексе (раздел 5 Особенной части), а специальные законы конкретизируют их для отдельных объектов.',R.norm],
+['scale','Какой международный договор предусматривает механизм международной подачи патентных заявок?',['Договор о патентной кооперации (1970)','Бернская конвенция (1886)','Мадридское соглашение (1891)','Ниццкое соглашение (1957)'],'Договор о патентной кооперации касается международной подачи патентных заявок. Бернская конвенция охраняет литературные и художественные произведения, Мадридская система служит для международной регистрации знаков, Ниццкое соглашение вводит классификацию товаров и услуг.',R.norm],
+['shapes','Что из перечисленного не охраняется авторским правом?',['Идея, положенная в основу романа','Перевод романа на казахский язык','Компьютерная программа','Музыкальная аранжировка песни'],'Авторское право не распространяется на идеи, концепции, методы и факты как таковые. Переводы и аранжировки являются производными произведениями и охраняются.',R.obj],
+['shapes','Нужна ли государственная регистрация, чтобы на произведение возникло авторское право?',['Как правило, нет: охрана возникает в силу создания произведения','Да: без регистрации произведение не охраняется','Да, но только для музыкальных и аудиовизуальных произведений','Нет, но нужна публикация в официальном издании'],'Как правило, возникновение авторского права не зависит от государственной регистрации произведения. Охрана предоставляется в силу его создания.',R.obj],
+['shapes','Какие критерии патентоспособности установлены для изобретения?',['Новизна, изобретательский уровень и промышленная применимость','Отличимость, однородность и стабильность','Творческий характер и объективная форма выражения','Известность среди потребителей и различительная способность'],'Изобретение охраняется при новизне, изобретательском уровне и промышленной применимости. Отличимость, однородность и стабильность являются критериями для селекционных достижений.',R.obj],
+['shapes','На чём прежде всего основана охрана ноу-хау?',['На сохранении конфиденциальности информации','На выдаче патента после экспертизы','На регистрации в государственном реестре','На обязательной публикации сведений'],'В отличие от патентной охраны, защита ноу-хау связана прежде всего с сохранением конфиденциальности: информация ценна, пока неизвестна третьим лицам.',R.s36],
+['users','Чем лицензионный договор отличается от договора об отчуждении исключительного права?',['По лицензии передаётся право использования в определённых пределах, остальные права правообладатель сохраняет','По лицензионному договору автор передаёт другому лицу своё авторство','Лицензионный договор всегда передаёт все права навсегда и без ограничений','Ничем: это два названия одного и того же договора'],'По договору об отчуждении правообладатель передаёт исключительное право другому лицу. По лицензионному договору он предоставляет право использования в определённых пределах и сохраняет права в части, не переданной пользователю.',R.s42],
+['users','На обложке книги автором указан Е. Нуров. Другой человек утверждает, что книгу написал он, но доказательств не приводит. Кого считать автором?',['Е. Нурова, пока не доказано иное','Того, кто первым заявил о своём авторстве','Обоих как соавторов','Издательство, выпустившее книгу'],'Действует презумпция авторства: если не доказано иное, автором считается лицо, указанное в качестве автора на оригинале или экземпляре произведения.',R.s41]
+]}
+];
+
+const place=(n,p)=>{const o=[...Array(n).keys()].slice(1);o.splice(p-1,0,0);return o};
+const B=RAW.map(b=>({...b,items:b.items.map((r,j)=>b.opts?{ic:r[0],q:r[1],opts:b.opts,a:r[2],why:r[3],ref:r[4],order:[...b.opts.keys()]}:{ic:r[0],q:r[1],opts:r[2],a:0,why:r[3],ref:r[4],order:place(r[2].length,b.at[j])})}));
+const TOTAL=B.reduce((s,b)=>s+b.items.length,0);
+const VIEWS=[...B.map(b=>b.id),'itogi'];
+const KEY='pis-praktikum-l1-v1';
+const fresh=()=>({v:'gruppy',pos:Object.fromEntries(B.map(b=>[b.id,0])),ans:Object.fromEntries(B.map(b=>[b.id,[]]))});
+const valid=d=>!!(d&&typeof d==='object'&&VIEWS.includes(d.v)&&d.pos&&d.ans&&B.every(b=>Array.isArray(d.ans[b.id])&&Number.isInteger(d.pos[b.id])&&d.pos[b.id]>=0&&d.pos[b.id]<=b.items.length));
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=fresh();
+
+const $=id=>document.getElementById(id);
+const main=$('main'), steps=$('steps');
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cur=()=>B.find(b=>b.id===S.v);
+const stat=b=>{const a=S.ans[b.id];let n=0,c=0;b.items.forEach((it,i)=>{if(a[i]!=null){n++;if(a[i]===it.a)c++}});return{n,c,len:b.items.length}};
+const plural=k=>{const m=k%10,h=k%100;return m===1&&h!==11?'ошибка':m>=2&&m<=4&&(h<12||h>14)?'ошибки':'ошибок'};
+
+const renderSteps=()=>{
+let n=0,c=0;
+steps.innerHTML=B.map(b=>{const t=stat(b);n+=t.n;c+=t.c;const done=t.n===t.len;const st=t.n===0?'Не начато':done?`Готово: ${t.c} из ${t.len} верно`:`Отвечено ${t.n} из ${t.len}`;return `<button class="step${done?' done':''}" type="button" data-v="${b.id}" aria-current="${S.v===b.id}">${ico(b.ic)}<span><span class="nm">${b.nm}</span><span class="st">${st}</span></span></button>`}).join('')
++`<button class="step${n===TOTAL?' done':''}" type="button" data-v="itogi" aria-current="${S.v==='itogi'}">${ico('award')}<span><span class="nm">Общий результат</span><span class="st">${n?`Верно ${c} из ${TOTAL}`:'Появится после ответов'}</span></span></button>`;
+$('cnt').textContent=`Ответов: ${n} из ${TOTAL}`;
+$('trk').style.width=(n/TOTAL*100)+'%';
+const ac=steps.querySelector('[aria-current="true"]');
+if(ac&&steps.scrollWidth>steps.clientWidth)steps.scrollLeft=Math.max(0,ac.offsetLeft-16);
+};
+
+const card=(b,i)=>{
+const it=b.items[i],ch=S.ans[b.id][i],done=ch!=null,good=ch===it.a,t=stat(b),last=i+1>=b.items.length;
+const opts=it.order.map((oi,k)=>{const cls=!done?'':oi===it.a?' ok':oi===ch?' bad':' dim';const mk=done&&oi===it.a?ico('check','mk',2.2):done&&oi===ch?ico('x','mk',2.2):'';return `<button class="opt${cls}" type="button" data-o="${oi}"${done?' disabled':''}><span class="k" aria-hidden="true">${k+1}</span><span class="ot">${it.opts[oi]}</span>${mk}</button>`}).join('');
+const fb=done?`<div class="fb ${good?'ok':'bad'}" role="status"><div class="t">${ico(good?'check':'x','',2.2)}${good?'Верно':'Неверно'}</div>${good?'':`<p class="ca">Правильный ответ: ${it.opts[it.a]}.</p>`}<p>${it.why}</p><div class="ref">${ico('book-open-text')}<span>${it.ref}</span></div></div>`:'';
+const acts=(done||i>0)?`<div class="acts">${done?`<button class="btn" type="button" data-act="next">${last?'Итоги задания':'Дальше'}${ico('arrow-right','',2)}</button>`:''}${i>0?`<button class="btn ghost" type="button" data-act="prev">${ico('arrow-left','',2)}Назад</button>`:''}</div>`:'';
+return `<div class="chead"><h2>${b.ttl}</h2><span class="cnt">Карточка ${i+1} из ${b.items.length}</span></div><div class="ptrack"><i style="width:${t.n/t.len*100}%"></i></div><p class="hint">${b.hint}</p><div class="item"><div class="pic">${ico(it.ic,'',1.1)}</div><p class="q">${it.q}</p></div><div class="opts ${b.cols}" role="group" aria-label="Варианты ответа">${opts}</div>${fb}${acts}`;
+};
+
+const mistake=(it,ch)=>`<li><p class="mq">${it.q}</p><p class="ya">${ico('x','',2.2)}<span>Ваш ответ: ${it.opts[ch]}</span></p><p class="ra">${ico('check','',2.2)}<span>Правильно: ${it.opts[it.a]}</span></p><p class="mr">${it.why}</p><div class="ref">${ico('book-open-text')}<span>${it.ref}</span></div></li>`;
+
+const summary=b=>{
+const t=stat(b),a=S.ans[b.id],k=B.indexOf(b),nb=B[k+1];
+const wrong=b.items.map((it,i)=>[it,a[i]]).filter(([it,ch])=>ch!=null&&ch!==it.a);
+const verdict=t.c===t.len?'Без единой ошибки. Отличная работа.':t.c>=Math.ceil(t.len*.75)?'Хороший результат. Ниже разбор ошибок.':'Стоит перечитать разделы, указанные ниже, и пройти задание ещё раз.';
+return `<div class="chead"><h2>${b.ttl}</h2><span class="cnt">Задание ${k+1} из ${B.length} выполнено</span></div><div class="ptrack"><i style="width:100%"></i></div><p class="big">${t.c}<span> из ${t.len} верно</span></p><p class="hint">${verdict}</p>${wrong.length?`<h3>Разбор ошибок</h3><ul class="mist">${wrong.map(([it,ch])=>mistake(it,ch)).join('')}</ul>`:''}<div class="acts">${nb?`<button class="btn" type="button" data-act="go" data-v="${nb.id}">Следующее задание: ${nb.nm}${ico('arrow-right','',2)}</button>`:`<button class="btn" type="button" data-act="go" data-v="itogi">Общий результат${ico('arrow-right','',2)}</button>`}<button class="btn ghost" type="button" data-act="redo" data-v="${b.id}">${ico('rotate-ccw','',2)}Пройти задание заново</button></div>`;
+};
+
+const totals=()=>{
+const rows=B.map(b=>({b,...stat(b)}));
+const n=rows.reduce((s,r)=>s+r.n,0),c=rows.reduce((s,r)=>s+r.c,0);
+const refs=new Map();
+B.forEach(b=>b.items.forEach((it,i)=>{const ch=S.ans[b.id][i];if(ch!=null&&ch!==it.a)refs.set(it.ref,(refs.get(it.ref)||0)+1)}));
+const left=rows.filter(r=>r.n<r.len);
+const note=left.length?`Пройдено карточек: ${n} из ${TOTAL}. Чтобы увидеть полный результат, закончите остальные задания.`:c===TOTAL?'Все ответы верны. Можно переходить к следующей лекции.':c>=Math.ceil(TOTAL*.75)?'Хороший результат. Повторите разделы ниже, и тема будет закрыта.':'Перечитайте разделы ниже и пройдите задания ещё раз.';
+return `<div class="chead"><h2>Общий результат</h2><span class="cnt">Лекция № 1</span></div><div class="ptrack"><i style="width:${n/TOTAL*100}%"></i></div><p class="big">${c}<span> из ${TOTAL} верно</span></p><p class="hint">${note}</p><div class="rows">${rows.map(r=>`<div class="row"><span class="rn">${ico(r.b.ic)}${r.b.nm}</span><span class="rv">${r.n?`${r.c} из ${r.len}`:'не начато'}</span><span class="rb"><i style="width:${r.c/r.len*100}%"></i></span></div>`).join('')}</div>${refs.size?`<h3>Что перечитать в лекции</h3><ul class="refs">${[...refs].sort((x,y)=>y[1]-x[1]).map(([r,k])=>`<li>${ico('book-open-text')}<span>${r}<em>${k} ${plural(k)}</em></span></li>`).join('')}</ul>`:''}<div class="acts">${left.map(r=>`<button class="btn" type="button" data-act="go" data-v="${r.b.id}">Продолжить: ${r.b.nm}${ico('arrow-right','',2)}</button>`).join('')}<button class="btn ghost" type="button" data-act="reset">${ico('rotate-ccw','',2)}<span>Начать всё заново</span></button></div>`;
+};
+
+const renderMain=anim=>{
+if(S.v==='itogi')main.innerHTML=totals();
+else{const b=cur(),i=S.pos[b.id];main.innerHTML=i>=b.items.length?summary(b):card(b,i)}
+if(anim&&!reduce){main.classList.remove('in');void main.offsetWidth;main.classList.add('in')}
+};
+const render=anim=>{
+renderSteps();renderMain(anim);
+if(anim){const r=main.getBoundingClientRect();if(r.top<0)main.scrollIntoView({block:'start'})}
+};
+
+const go=v=>{
+if(!VIEWS.includes(v))return;
+S.v=v;save();
+if(location.hash.slice(1)!==v)location.hash=v;else render(true);
+};
+const answer=oi=>{
+const b=cur(),i=S.pos[b.id];
+if(!b||i>=b.items.length||S.ans[b.id][i]!=null)return;
+S.ans[b.id][i]=oi;save();renderSteps();renderMain(false);
+const nx=main.querySelector('[data-act="next"]');
+if(nx){nx.focus({preventScroll:true});const a=main.querySelector('.acts');if(a)a.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+};
+const next=()=>{const b=cur();S.pos[b.id]=Math.min(S.pos[b.id]+1,b.items.length);save();render(true)};
+const prev=()=>{const b=cur();S.pos[b.id]=Math.max(0,S.pos[b.id]-1);save();render(true)};
+const redo=id=>{S.ans[id]=[];S.pos[id]=0;go(id)};
+let armT=0;
+const resetAll=btn=>{
+const sp=btn.querySelector('span:last-child')||btn;
+if(btn.dataset.arm!=='1'){btn.dataset.arm='1';const old=sp.textContent;sp.textContent='Нажмите ещё раз, чтобы стереть все ответы';clearTimeout(armT);armT=setTimeout(()=>{btn.dataset.arm='';sp.textContent=old},4000);return}
+clearTimeout(armT);btn.dataset.arm='';sp.textContent='Начать всё заново';
+S=fresh();save();go('gruppy');
+};
+
+steps.addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(t)go(t.dataset.v)});
+main.addEventListener('click',e=>{
+const o=e.target.closest('.opt');
+if(o){if(!o.disabled)answer(+o.dataset.o);return}
+const a=e.target.closest('[data-act]');
+if(!a)return;
+const act=a.dataset.act;
+if(act==='next')next();else if(act==='prev')prev();else if(act==='go')go(a.dataset.v);else if(act==='redo')redo(a.dataset.v);else if(act==='reset')resetAll(a);
+});
+$('reset').addEventListener('click',e=>resetAll(e.currentTarget));
+document.addEventListener('keydown',e=>{
+if(e.altKey||e.ctrlKey||e.metaKey||S.v==='itogi')return;
+const b=cur(),i=S.pos[b.id];
+if(i>=b.items.length)return;
+const it=b.items[i],done=S.ans[b.id][i]!=null,onBtn=e.target&&e.target.tagName==='BUTTON';
+if(!done&&/^[1-9]$/.test(e.key)){const k=+e.key-1;if(k<it.order.length){e.preventDefault();answer(it.order[k])}}
+else if(done&&(e.key==='ArrowRight'||(e.key==='Enter'&&!onBtn))){e.preventDefault();next()}
+else if(e.key==='ArrowLeft'&&i>0&&!(e.target.closest&&e.target.closest('.steps'))){e.preventDefault();prev()}
+});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)){S.v=v;save()}render(true)});
+
+const start=d=>{
+const L=load();
+S=valid(d)?d:valid(L)?L:fresh();
+const h=location.hash.slice(1);
+if(VIEWS.includes(h))S.v=h;
+render(false);
+};
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+}
+</script>
+</body>
+</html>
