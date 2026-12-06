@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Практикум к лекции 2</title>
+<meta name="description" content="Практикум к лекции № 2 «Авторское право и смежные права»: тест по лекции, а на практике калькулятор срока охраны, тренажёр регистрации в Реестре и юридические консультации.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study companion to a printed law textbook
+   IDEA a workbook page of the book itself: white page, book serif, thin purple line drawings like the book's figures
+   PICTURE the task card: a client's letter, an e-filing form, a term timeline, a test question
+   COLOUR white ground, ink #1A1A1A, purple #5B2A86 leads, lilac rules #DCCFEA; green and red only mark answers
+   TYPE Literata for titles, questions and letters + IBM Plex Sans for forms, buttons and labels
+   LAYOUT laptop: left column with title and the four tasks, card on the right; phone: title, task chips, card */
+:root{color-scheme:only light;--bg:#FFFFFF;--ink:#1A1A1A;--mut:#555B66;--acc:#5B2A86;--on:#FFFFFF;--soft:#F5F0FA;--line:#DCCFEA;--rule:#D0D3D9;--ok:#1D7348;--okbg:#EEF7F1;--bad:#A8261E;--badbg:#FBEFEE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar-in{max-width:1120px;margin:0 auto;padding:12px max(16px,4vw);display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.bar b{color:var(--ink);font-weight:600}
+.bar .short{display:none}
+.bar .sp{flex:1}
+.bar .cnt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line)}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s ease}
+.wrap{max-width:1120px;margin:0 auto;padding:32px max(16px,4vw) 40px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}
+h1{font:600 clamp(28px,3.6vw,40px)/1.08 'Literata',Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lec{font:italic 400 16px/1.45 'Literata',Georgia,serif;color:var(--mut);margin:0 0 12px}
+.meta{font-size:14px;color:var(--mut);margin:0 0 22px}
+.steps{position:relative;display:grid;gap:8px}
+.step{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;cursor:pointer}
+.step:hover{background:var(--soft)}
+.step svg{width:24px;height:24px;flex:none;color:var(--acc)}
+.step .nm{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.step .st{display:block;font-size:13px;line-height:1.3;color:var(--mut)}
+.step.done .st{color:var(--ok)}
+.step[aria-current=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.lnk{background:none;border:0;padding:10px 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
+.side .lnk{margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.card.in{animation:rise .24s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.chead h2{font:600 21px/1.25 'Literata',Georgia,serif;margin:0}
+.cnt{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptrack{height:4px;border-radius:2px;background:var(--line);margin:12px 0 14px;overflow:hidden}
+.ptrack i{display:block;height:100%;background:var(--acc);transition:width .3s ease}
+.hint{font-size:15px;color:var(--mut);margin:0 0 16px;max-width:66ch}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:20px 0 22px;border-top:1px solid var(--line)}
+.pic{width:92px;height:92px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--acc)}
+.pic svg{width:50px;height:50px}
+.q{font:400 clamp(19px,2.3vw,23px)/1.4 'Literata',Georgia,serif;margin:0;text-wrap:pretty}
+.opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;line-height:1.3;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt .ot{flex:1}
+.opt .mk{width:22px;height:22px;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.ok .mk{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:inset 0 0 0 1px var(--bad)}
+.opt.bad .mk{color:var(--bad)}
+.opt.dim{opacity:.55}
+.k{display:none;place-items:center;width:24px;height:24px;flex:none;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--mut)}
+@media (hover:hover) and (pointer:fine){.k{display:inline-grid}}
+.opt:focus-visible,.step:focus-visible,.btn:focus-visible,.lnk:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin-top:16px;padding:14px 16px;border:1px solid;border-radius:10px}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.fb .t{display:flex;align-items:center;gap:8px;font-weight:600}
+.fb .t svg{width:20px;height:20px;flex:none}
+.fb.ok .t{color:var(--ok)}
+.fb.bad .t{color:var(--bad)}
+.fb p{margin:6px 0 0;font:400 16px/1.55 'Literata',Georgia,serif}
+.fb .ca{font-weight:600}
+.ref{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mut);margin-top:10px}
+.ref svg{width:18px;height:18px;flex:none;color:var(--acc);margin-top:1px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border:1px solid var(--acc);border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn svg{width:20px;height:20px;flex:none}
+.big{font:600 clamp(46px,7vw,64px)/1 'Literata',Georgia,serif;letter-spacing:-.02em;color:var(--acc);margin:22px 0 8px}
+.big span{font:400 18px/1.2 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:0;color:var(--mut)}
+h3{font-size:17px;font-weight:600;margin:26px 0 4px}
+.mist,.refs{list-style:none;margin:0;padding:0}
+.mist li{padding:14px 0;border-top:1px solid var(--line)}
+.mist li:first-child{border-top:0}
+.mist p{margin:0}
+.mq{font:400 17px/1.45 'Literata',Georgia,serif;margin-bottom:6px!important}
+.ya,.ra{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.4;margin-top:4px!important}
+.ya svg,.ra svg{width:18px;height:18px;flex:none;margin-top:1px}
+.ya{color:var(--bad)}
+.ra{color:var(--ok)}
+.mr{font-size:15px;color:var(--mut);margin-top:6px!important}
+.rows{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rn{display:flex;align-items:center;gap:10px;font-weight:500}
+.rn svg{width:20px;height:20px;flex:none;color:var(--acc)}
+.rv{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.rb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rb i{display:block;height:100%;background:var(--acc)}
+.refs li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.refs li:first-child{border-top:0}
+.refs svg{width:18px;height:18px;flex:none;color:var(--acc);margin-top:2px}
+.refs em{display:block;font-style:normal;color:var(--mut);font-size:14px}
+.foot{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw) 36px;font-size:13px;line-height:1.5;color:var(--mut)}
+/* lecture 2: modes, year inputs, timeline */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;margin:0 0 16px}
+.seg button{border:0;background:none;min-height:40px;padding:8px 14px;border-radius:7px;font-size:14px;font-weight:500;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.yr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.yin{width:8.5ch;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+.yin:disabled{opacity:.6}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.lab{display:block;font-weight:600;margin:0 0 8px}
+.tl{position:relative;margin:18px 0 6px;padding-top:22px}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tl ol::before{content:'';position:absolute;left:6px;right:calc(25% - 6px);top:5px;height:2px;background:var(--line)}
+.tl li{position:relative;padding-right:8px;font-size:13px;line-height:1.35;color:var(--mut)}
+.tl li::before{content:'';display:block;position:relative;z-index:1;width:12px;height:12px;margin-bottom:8px;border:2px solid var(--acc);border-radius:50%;background:var(--bg)}
+.tl li.t0::after{content:'';position:absolute;left:6px;top:4px;width:100%;height:4px;background:var(--acc)}
+.tl li.pd::before{background:var(--acc)}
+.tl li b{display:block;color:var(--ink);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.tl em{position:absolute;top:-22px;left:calc(50% + 6px);transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:600;color:var(--acc);white-space:nowrap}
+.res{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px}
+.res .rt{font:600 clamp(22px,3vw,28px)/1.2 'Literata',Georgia,serif;color:var(--acc);margin:0 0 6px}
+.res p{margin:6px 0 0}
+.res .now{font-weight:600}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0;line-height:1.45}
+.cors{display:grid;gap:8px;margin-bottom:8px}
+.cor{display:flex;align-items:center;gap:10px}
+.cor span{min-width:9ch;color:var(--mut);font-size:14px}
+.xb{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;color:var(--mut)}
+.xb svg{width:18px;height:18px}
+/* two parts of the practicum: Тест and Практика */
+.grp{margin:14px 0 0;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.grp:first-child{margin-top:0}
+.gh{display:flex;justify-content:space-between;gap:12px;margin:24px 0 0;padding-bottom:6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.gh:first-child{margin-top:0}
+.gh span+span{letter-spacing:0;text-transform:none;font-weight:500;color:var(--mut);white-space:nowrap}
+/* lecture 2: letters, forms, certificate */
+.case{margin:0 0 18px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 8px;line-height:1.3}
+.who svg{width:22px;height:22px;flex:none;color:var(--acc)}
+.who span{font-weight:400;color:var(--mut);font-size:14px}
+.case .m{margin:0;font:400 17px/1.6 'Literata',Georgia,serif}
+.portal{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--mut)}
+.ph svg{width:18px;height:18px;flex:none;color:var(--acc)}
+.pb{padding:16px clamp(14px,2.5vw,22px) 20px}
+.wiz{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wiz li{padding-top:8px;border-top:3px solid var(--line);font-size:12.5px;line-height:1.3;color:var(--mut)}
+.wiz li b{display:block;font-variant-numeric:tabular-nums}
+.wiz li.dn{border-color:var(--acc)}
+.wiz li.on{border-color:var(--acc);color:var(--ink);font-weight:600}
+.wnow{display:none;font-weight:600;margin:-8px 0 14px}
+fieldset.fld{border:0;margin:0 0 18px;padding:0;min-width:0}
+.fld legend{float:left;width:100%;font-weight:600;margin:0 0 8px;padding:0}
+.fld legend+*{clear:both}
+.chs{display:grid;gap:8px}
+.chs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ch{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.35}
+.ch:hover{background:var(--soft)}
+.ch input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+.ch:has(input:checked){border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc)}
+.ro{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:15px;line-height:1.4}
+.ro dt{color:var(--mut)}
+.ro dd{margin:0;font-weight:500}
+.sig{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:0 0 16px}
+.sig svg{width:18px;height:18px;flex:none;color:var(--acc)}
+.need{color:var(--bad);font-size:14px;margin:10px 0 0}
+.errs{margin:0 0 18px;padding:14px 16px;border:1px solid var(--bad);border-radius:10px;background:var(--badbg)}
+.errs .t{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--bad)}
+.errs .t svg{width:20px;height:20px;flex:none}
+.errs ul{margin:8px 0 0;padding-left:20px}
+.errs li{margin:6px 0;font-size:15px;line-height:1.45}
+.cert{position:relative;overflow:hidden;container-type:inline-size;margin:4px 0 0;padding:26px clamp(18px,4vw,40px) 22px;border:3px double var(--acc);border-radius:4px;background:var(--bg)}
+.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:600 26px/1 'Literata',Georgia,serif;font-size:clamp(18px,8.6cqi,60px);letter-spacing:.06em;color:var(--acc);opacity:.09;transform:rotate(-22deg);white-space:nowrap}
+.c-top{margin:0 0 12px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.cert h3{margin:0;text-align:center;font:600 22px/1.2 'Literata',Georgia,serif;font-size:clamp(16px,6.4cqi,22px);letter-spacing:.12em}
+.c-sub{margin:6px auto 18px;max-width:44ch;text-align:center;font:italic 400 15px/1.45 'Literata',Georgia,serif;color:var(--mut)}
+.cert dl{position:relative;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px;line-height:1.4}
+.cert dt{color:var(--mut)}
+.cert dd{margin:0;font-weight:600}
+.c-note{position:relative;margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--mut)}
+/* lecture 2: consultation */
+.qb{padding:18px 0 4px;border-top:1px solid var(--line)}
+.qt{font:400 clamp(18px,2.1vw,20px)/1.4 'Literata',Georgia,serif;margin:0 0 12px}
+textarea{display:block;width:100%;min-height:170px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:400 16px/1.55 'Literata',Georgia,serif;resize:vertical}
+.tc{font-size:13px;color:var(--mut);margin:6px 0 0}
+.model{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--ok);border-radius:0 10px 10px 0;background:var(--okbg)}
+.model .t{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ok);margin:0 0 6px}
+.model .t svg{width:20px;height:20px;flex:none}
+.model p{margin:0;font:400 16px/1.6 'Literata',Georgia,serif}
+fieldset.cks{margin-top:18px}
+.cks .ch{font-size:15px}
+@media (max-width:860px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:20px}
+.meta{margin-bottom:14px}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 calc(-1 * max(16px,4vw));padding:2px max(16px,4vw) 6px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:none;width:auto;min-width:176px;scroll-snap-align:start}
+.steps{scroll-padding-inline:max(16px,4vw)}
+.grp{flex:none;align-self:center;margin:0 0 0 6px;scroll-snap-align:start}
+.grp:first-child{margin-left:0}
+.side .lnk{display:none}
+}
+@media (max-width:640px){
+.wiz li span{display:none}
+.wnow{display:block}
+.chs.c2,.chs.c3{grid-template-columns:minmax(0,1fr)}
+.ro,.cert dl{grid-template-columns:minmax(0,1fr);gap:2px 0}
+.ro dd,.cert dd{margin-bottom:8px}
+}
+@media (max-width:560px){
+.bar .full{display:none}
+.bar .short{display:inline}
+h1{font-size:26px}
+.lec{font-size:15px;margin-bottom:8px}
+.meta .more{display:none}
+.chead h2{font-size:19px}
+.hint{font-size:14px;margin-bottom:12px}
+.item{gap:14px;padding:14px 0 16px}
+.pic{width:60px;height:60px}
+.pic svg{width:34px;height:34px}
+.q{font-size:18px}
+.btn{flex:1 1 auto}
+.case{padding:14px}
+.case .m{font-size:16px}
+.tl li{font-size:12px;padding-right:4px}
+.tl li b{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.card.in{animation:none}.track i,.ptrack i{transition:none}}
+@media print{
+body.pc *{visibility:hidden}
+body.pc .cert,body.pc .cert *{visibility:visible}
+body.pc .cert{position:absolute;left:0;top:0;width:100%;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="bar-in"><b class="full">Право интеллектуальной собственности</b><b class="short">ПИС</b><span>Лекция № 2</span><span class="sp"></span><span class="cnt" id="cnt">Ответов: 0 из 31</span></div>
+<div class="track"><i id="trk"></i></div>
+</header>
+<div class="wrap">
+<aside class="side">
+<h1>Практикум к лекции № 2</h1>
+<p class="lec">Авторское право и смежные права: объекты, субъекты, содержание прав, свободное использование произведений и коллективное управление имущественными правами</p>
+<p class="meta">Тест из 10 вопросов и три практических задания, около 30 минут.<span class="more"> После каждого ответа вы увидите объяснение и раздел лекции, который стоит перечитать.</span></p>
+<nav class="steps" id="steps" aria-label="Задания"></nav>
+<button class="lnk" id="reset" type="button"><span>Начать всё заново</span></button>
+</aside>
+<main class="card" id="main"></main>
+</div>
+<footer class="foot">Практикум к учебному пособию «Право интеллектуальной собственности» (Әлімов О.Т., Мороз С.П., 2026). Тренажёр регистрации учебный: он не связан с РГП «НИИС», а сформированные в нём документы не имеют юридической силы. Ответы сохраняются только в этом браузере и никуда не отправляются.</footer>
+<script>
+{
+const IC={"arrow-left":"<path d=\"m12 19-7-7 7-7\"/> <path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/>","award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>","book-open":"<path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","book-open-text":"<path d=\"M12 5v16\"/> <path d=\"M16 13h2\"/> <path d=\"M16 9h2\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/> <path d=\"M6 13h2\"/> <path d=\"M6 9h2\"/>","briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","building-2":"<path d=\"M10 12h4\"/> <path d=\"M10 8h4\"/> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/> <path d=\"M16 10h.01\"/> <path d=\"M12 10h.01\"/> <path d=\"M8 10h.01\"/> <path d=\"M12 14h.01\"/> <path d=\"M8 14h.01\"/> <path d=\"M12 18h.01\"/> <path d=\"M8 18h.01\"/>","calendar-days":"<path d=\"M8 2v3\"/> <path d=\"M16 2v3\"/> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M8 13h.01\"/> <path d=\"M12 13h.01\"/> <path d=\"M16 13h.01\"/> <path d=\"M8 17h.01\"/> <path d=\"M12 17h.01\"/> <path d=\"M16 17h.01\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","clapperboard":"<path d=\"m12.296 3.464 3.02 3.956\"/> <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\"/> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/> <path d=\"m6.18 5.276 3.1 3.899\"/>","code-xml":"<path d=\"m18 16 4-4-4-4\"/> <path d=\"m6 8-4 4 4 4\"/> <path d=\"m14.5 4-5 16\"/>","coffee":"<path d=\"M10 2v2\"/> <path d=\"M14 2v2\"/> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/> <path d=\"M6 2v2\"/>","copyright":"<path d=\"M15 9.354a4 4 0 1 0 0 5.292\"/> <circle cx=\"12\" cy=\"12\" r=\"10\"/>","disc-3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/> <path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\"/>","feather":"<path d=\"M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>","file-check":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"m9 15 2 2 4-4\"/>","gavel":"<path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381\"/> <path d=\"m16 16 6-6\"/> <path d=\"m21.5 10.5-8-8\"/> <path d=\"m8 8 6-6\"/> <path d=\"m8.5 7.5 8 8\"/>","graduation-cap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","hourglass":"<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","landmark":"<path d=\"M10 18v-7\"/> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/> <path d=\"M14 18v-7\"/> <path d=\"M18 18v-7\"/> <path d=\"M3 22h18\"/> <path d=\"M6 18v-7\"/>","languages":"<path d=\"m5 8 6 6\"/> <path d=\"m4 14 6-6 2-3\"/> <path d=\"M2 5h12\"/> <path d=\"M7 2h1\"/> <path d=\"m22 22-5-10-5 10\"/> <path d=\"M14 18h6\"/>","library":"<path d=\"m16 6 4 14\"/> <path d=\"M12 6v14\"/> <path d=\"M8 8v12\"/> <path d=\"M4 4v16\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/> <path d=\"M9 18h6\"/> <path d=\"M10 22h4\"/>","list-checks":"<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>","messages-square":"<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/> <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>","mic-vocal":"<path d=\"m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\"/> <path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5\"/> <circle cx=\"16\" cy=\"7\" r=\"5\"/>","music":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/> <circle cx=\"18\" cy=\"16\" r=\"3\"/> <circle cx=\"6\" cy=\"19\" r=\"3\"/>","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","pen-line":"<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","receipt":"<path d=\"M12 17V7\"/> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/>","scale":"<path d=\"M12 3v18\"/> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/> <path d=\"M7 21h10\"/>","scan-line":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/> <path d=\"M7 12h10\"/>","scroll-text":"<path d=\"M15 12h-5\"/> <path d=\"M15 8h-5\"/> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/> <path d=\"m18 2 4 4-4 4\"/> <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/> <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/> <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/> <path d=\"M12 18h.01\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/> <path d=\"M20 2v4\"/> <path d=\"M22 4h-4\"/> <circle cx=\"4\" cy=\"20\" r=\"2\"/>","stamp":"<path d=\"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13\"/> <path d=\"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z\"/> <path d=\"M5 22h14\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/>","venetian-mask":"<path d=\"M18 11c-1.5 0-2.5.5-3 2\"/> <path d=\"M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z\"/> <path d=\"M6 11c1.5 0 2.5.5 3 2\"/>","video":"<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>","x":"<path d=\"M18 6 6 18\"/> <path d=\"m6 6 12 12\"/>"};
+const ico=(n,c='',w=1.8)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CY=new Date().getFullYear();
+const pl=(n,f)=>{const m=n%10,h=n%100;return m===1&&h!==11?f[0]:m>=2&&m<=4&&(h<12||h>14)?f[1]:f[2]};
+
+const R={
+s1:'Раздел 1 «Понятие, значение и критерии охраноспособности объектов авторского права», Фиг. 1',
+s1b:'Раздел 1, Фиг. 2 «Независимость авторского права от права собственности на материальный объект»',
+s2:'Раздел 2 «Объекты авторского права и произведения, не подлежащие охране»',
+s3:'Раздел 3 «Субъекты авторского права. Соавторство и служебные произведения»',
+s3c:'Раздел 3, Фиг. 3 «Нераздельное и раздельное соавторство»',
+s3a:'Раздел 3, Фиг. 4 «Соавторы аудиовизуального произведения»',
+s4:'Раздел 4 «Содержание субъективных авторских прав и сроки их действия», Фиг. 5',
+s4t:'Раздел 4, Фиг. 6 «Срок действия исключительного авторского права»',
+s5:'Раздел 5 «Возникновение авторского права и порядок государственной регистрации»',
+s5z:'Раздел 5, Фиг. 7 «Знак охраны авторского права»',
+s5r:'Раздел 5, Фиг. 8 «Внесение сведений в Государственный реестр прав на объекты, охраняемые авторским правом»',
+s6:'Раздел 6 «Случаи свободного использования произведений»',
+s6t:'Раздел 6, Фиг. 9 «Трехступенчатый тест»',
+s6k:'Раздел 6, Фиг. 10 «Частное копирование: распределение компенсационного вознаграждения»',
+s7:'Раздел 7 «Смежные права: объекты, субъекты, содержание и сроки охраны»',
+s7t:'Раздел 7, Фиг. 11 «Субъекты смежных прав и срок действия смежных прав»',
+s8:'Раздел 8 «Коллективное управление имущественными правами», Фиг. 12'
+};
+
+/* ---------- 1. Калькулятор срока охраны ---------- */
+const SROK=[
+{ic:'feather',q:'Поэт умер 12 марта 1956 года. До какого года включительно действует исключительное право на его стихи?',ev:1956,lab:'смерть поэта',why:'Срок считается с 1 января года, следующего за годом смерти: с 1 января 1957 года. Семьдесят лет истекают 31 декабря 2026 года, а с 1 января 2027 года стихи перейдут в общественное достояние. День и месяц смерти на расчёт не влияют.',ref:R.s4t},
+{ic:'users',q:'Роман написали два соавтора. Первый умер в 1979 году, второй в 2003 году. До какого года включительно действует исключительное право на роман?',ev:2003,lab:'смерть второго соавтора',why:'Для произведения, созданного в соавторстве, семидесятилетний срок исчисляется со смерти последнего автора, пережившего других соавторов: 2003 + 70 = 2073. Право действует до 31 декабря 2073 года.',ref:R.s4t},
+{ic:'venetian-mask',q:'Сборник рассказов правомерно обнародован под псевдонимом в 2001 году. Автор свою личность так и не раскрыл. До какого года включительно действует исключительное право?',ev:2001,lab:'обнародование',why:'Для произведений, обнародованных анонимно или под псевдонимом, срок охраны составляет семьдесят лет после правомерного обнародования. Отсчёт идёт с 1 января 2002 года, поэтому право действует до 31 декабря 2071 года.',ref:R.s4t},
+{ic:'music',q:'Композитор умер 31 декабря 1955 года. До какого года включительно действовало исключительное право на его музыку?',ev:1955,lab:'смерть композитора',why:'Отсчёт начался с 1 января 1956 года, и право действовало до 31 декабря 2025 года. С 1 января 2026 года музыка в общественном достоянии: её можно использовать без согласия и без вознаграждения, но с соблюдением права авторства, права на имя и неприкосновенности произведения.',ref:R.s4t},
+{ic:'mic-vocal',q:'Певица впервые исполнила песню на концерте 5 июня 1990 года. До какого года включительно действуют её исключительные права на это исполнение?',ev:1990,lab:'первое исполнение',why:'Права исполнителя действуют семьдесят лет после первого исполнения, считая с 1 января следующего года (статья 42 Закона): до 31 декабря 2060 года. Право на имя и право на защиту исполнения от искажения охраняются бессрочно.',ref:R.s7t},
+{ic:'disc-3',q:'Студия записала фонограмму в 1985 году, а впервые опубликовала её в 1987 году. До какого года включительно действуют права производителя фонограммы?',ev:1987,lab:'первое опубликование',why:'Срок прав производителя фонограммы считается от первого опубликования: 1987 + 70 = 2057. От первой записи его считают, только если фонограмма не была опубликована.',ref:R.s7t}
+];
+const MODES=[
+{k:'author',nm:'Автор',lab:'Год смерти автора',ev:'смерть автора',note:'Право авторства, право на имя и право на защиту репутации автора охраняются бессрочно.'},
+{k:'co',nm:'Соавторы',lab:'Годы смерти соавторов',ev:'смерть последнего соавтора',note:'Срок исчисляется со смерти последнего автора, пережившего других соавторов.'},
+{k:'anon',nm:'Аноним или псевдоним',lab:'Год правомерного обнародования',ev:'обнародование',note:'Если в течение этого срока автор раскроет свою личность или она перестанет вызывать сомнения, применяется общее правило: жизнь автора и семьдесят лет после его смерти (пункт 4 статьи 28 Закона).'},
+{k:'perf',nm:'Исполнитель',lab:'Год первого исполнения или постановки',ev:'первое исполнение',note:'Право исполнителя на имя и право на защиту исполнения от искажения охраняются бессрочно.'},
+{k:'phono',nm:'Фонограмма',lab:'Год первого опубликования фонограммы',ev:'первое опубликование',note:'Если фонограмма не была опубликована, срок считается от её первой записи.'},
+{k:'broad',nm:'Вещание',lab:'Год первой передачи в эфир или по кабелю',ev:'первая передача',note:'Срок прав организации эфирного или кабельного вещания считается от первой передачи в эфир или первого сообщения по кабелю.'}
+];
+
+/* ---------- 2. Регистрация в Реестре ---------- */
+const SVC=[
+{id:'ap',t:'Внесение сведений в Государственный реестр прав на объекты, охраняемые авторским правом'},
+{id:'tz',t:'Регистрация товарного знака'},
+{id:'pat',t:'Выдача патента на изобретение'}
+];
+const TYPES=[
+{id:'lit',t:'Литературное произведение'},
+{id:'mus',t:'Музыкальное произведение с текстом или без текста'},
+{id:'av',t:'Аудиовизуальное произведение'},
+{id:'izo',t:'Произведение изобразительного искусства'},
+{id:'foto',t:'Фотографическое произведение'},
+{id:'prog',t:'Компьютерная программа'},
+{id:'proizv',t:'Производное произведение (перевод, обработка)'},
+{id:'sost',t:'Составное произведение (сборник, база данных)'}
+];
+const BEN=[
+{id:'none',t:'Оснований для льготы нет'},
+{id:'vov',t:'Участник или ветеран Великой Отечественной войны'},
+{id:'inv',t:'Лицо с инвалидностью'},
+{id:'rod',t:'Один из родителей лица с инвалидностью с детства'},
+{id:'kandas',t:'Кандас'},
+{id:'minor',t:'Несовершеннолетний'}
+];
+const ATT=[
+{id:'copy',t:'Экземпляр произведения в электронном виде',miss:'Не приложен экземпляр произведения: он прикрепляется к заявлению в электронном виде (вместо полного экземпляра можно приложить эскизы, чертежи, рисунки или фотографии).'},
+{id:'ref',t:'Реферат программы: название, автор, дата создания, назначение, функции, язык программирования',miss:'Для компьютерной программы обязательно прикладывается реферат.',extra:'Реферат прикладывается только к компьютерным программам и базам данных.'},
+{id:'code',t:'Исходный код (исходный текст) программы',miss:'Для компьютерной программы обязательно прикладывается исходный код (исходный текст).',extra:'Исходный код прикладывается только к компьютерным программам и базам данных.'},
+{id:'relig',t:'Копия положительного заключения религиоведческой экспертизы',miss:'Для произведения религиозного содержания обязательна копия положительного заключения религиоведческой экспертизы.',extra:'Заключение религиоведческой экспертизы нужно только для произведений религиозного содержания.'},
+{id:'contract',t:'Копия авторского договора с автором (правообладателем) оригинального произведения',miss:'Для производного произведения обязательна копия авторского договора с автором (правообладателем) оригинального произведения.',extra:'Копия авторского договора с автором оригинала нужна только для составных и производных произведений.'},
+{id:'lgota',t:'Документ, подтверждающий право на льготу',miss:'Льгота 95 процентов предоставляется только при приложении подтверждающего документа.',extra:'Документ о льготе прикладывают, только когда заявитель вправе на льготу.'},
+{id:'plag',t:'Справка о проверке текста на антиплагиат',extra:'Справка об антиплагиате не нужна: экспертная организация не проверяет оригинальность, внесение сведений носит заявительный характер.'},
+{id:'notar',t:'Нотариально засвидетельствованная копия экземпляра',extra:'Нотариальное свидетельствование не требуется: экземпляр прикрепляется в электронном виде, а заявление подписывается ЭЦП.'}
+];
+const PAY=[{id:'full',t:'Оплатить полную стоимость услуги'},{id:'disc',t:'Оплатить 5 процентов стоимости (льгота 95 процентов)'}];
+const WIZ=['Вход и услуга','Сведения об объекте','Экземпляр и приложения','Оплата и подпись','Свидетельство'];
+const SVC_WHY='Сведения о произведении вносятся в Государственный реестр прав на объекты, охраняемые авторским правом. Товарный знак и патент относятся к другим объектам и другим процедурам.';
+const REG=[
+{id:'app',ic:'smartphone',nm:'Мобильное приложение',who:'Ерлан Батырханов',role:'программист',
+brief:'Я кандас: в 2024 году переехал в Казахстан из Монголии. Сам, без соавторов, написал мобильное приложение «Сөзтап», словарь синонимов казахского языка, и закончил его 15 сентября 2026 года. Друг Санжар протестировал приложение на своём телефоне и нашёл пару ошибок. Хочу внести сведения о программе в Реестр, чтобы у меня было доказательство даты и авторства.',
+title:'«Сөзтап»: словарь синонимов казахского языка',date:'15.09.2026',svc:'ap',app:'erlan',applicant:'Ерлан Батырханов',
+apps:[{id:'erlan',t:'Ерлан Батырханов, автор программы'},{id:'sanzhar',t:'Санжар, который тестировал приложение',why:'Заявление подаёт автор, один из соавторов при раздельном соавторстве или доверенное лицо. Санжар не автор и доверенности не имеет.'},{id:'store',t:'Магазин приложений, где опубликована программа',why:'Магазин приложений не является ни автором, ни доверенным лицом автора, поэтому подать заявление не может.'}],
+type:'prog',typeWhy:'Мобильное приложение является компьютерной программой: охрана распространяется на все виды программ, выраженные на любом языке программирования (статья 7 Закона).',
+people:[{id:'erlan',nm:'Ерлан Батырханов, написал программу',au:1,miss:'Не указан автор программы Ерлан Батырханов.',ref:R.s3},{id:'sanzhar',nm:'Санжар, протестировал приложение',why:'Санжар только тестировал приложение. Это техническая помощь, а лица, оказавшие автору техническую помощь, соавторами не признаются.',ref:R.s3}],
+ben:'kandas',benWhy:'Неверно указана льгота. Ерлан кандас: по пункту 2 статьи 9-2 Закона ему положена льгота 95 процентов при приложении подтверждающего документа.',
+req:["ref","code","lgota"],opt:["copy"]},
+{id:'song',ic:'music',nm:'Песня двух авторов',who:'Мадина Ахметова',role:'композитор',
+brief:'Я написала музыку, а Арман Сейітов написал стихи песни «Көктем таңы». Каждая часть живёт сама по себе: стихи напечатаны в сборнике, а мелодию я исполняю и без слов. Звукорежиссёр Даурен свёл запись на студии, продюсерский центр «Жұлдыз» оплатил запись. Песня закончена 1 марта 2026 года. Хочу внести сведения о песне в Реестр. Льгот ни у кого из нас нет.',
+title:'«Көктем таңы», песня',date:'01.03.2026',svc:'ap',app:'madina',applicant:'Мадина Ахметова',
+apps:[{id:'madina',t:'Мадина Ахметова, автор музыки, одна из соавторов'},{id:'dauren',t:'Даурен, звукорежиссёр',why:'Звукорежиссёр не является соавтором песни и не имеет доверенности, поэтому подать заявление не может.'},{id:'center',t:'Продюсерский центр «Жұлдыз», оплативший запись',why:'Продюсерский центр оплатил запись, но не является автором и не получил доверенности. Подать заявление может автор, один из соавторов при раздельном соавторстве или доверенное лицо.'}],
+type:'mus',typeWhy:'Песня является музыкальным произведением с текстом (статья 7 Закона). Аудиовизуальным было бы произведение из связанных кадров, например клип.',
+people:[{id:'madina',nm:'Мадина Ахметова, написала музыку',au:1,miss:'Не указана Мадина Ахметова, автор музыки.',ref:R.s3c},{id:'arman',nm:'Арман Сейітов, написал стихи',au:1,miss:'Не указан соавтор Арман Сейітов, автор стихов. Это раздельное соавторство: в заявлении указываются данные всех соавторов.',ref:R.s3c},{id:'dauren',nm:'Даурен, свёл запись на студии',why:'Даурен свёл запись. Это техническая помощь, поэтому соавтором песни он не является.',ref:R.s3},{id:'center',nm:'Продюсерский центр «Жұлдыз», оплатил запись',why:'Материальная помощь не делает соавтором, а юридическое лицо вообще не может быть автором произведения.',ref:R.s3}],
+ben:'none',benWhy:'Неверно указана льгота: ни у кого из соавторов нет оснований для льготы.',
+req:["copy"],opt:[]},
+{id:'transl',ic:'languages',nm:'Перевод романа',who:'Динара Омарова',role:'переводчик',
+brief:'Я перевела на казахский язык роман писателя Ильяса Бекова «Ветер степи». С автором у меня заключён авторский договор, который разрешает перевод. Мой перевод называется «Дала желі», он закончен 10 мая 2026 года. Редактор издательства вычитал текст. Хочу внести сведения о переводе в Реестр. Льгот у меня нет.',
+title:'«Дала желі», перевод на казахский язык романа И. Бекова «Ветер степи»',date:'10.05.2026',svc:'ap',app:'dinara',applicant:'Динара Омарова',
+apps:[{id:'dinara',t:'Динара Омарова, автор перевода'},{id:'bekov',t:'Ильяс Беков, автор романа',why:'Ильяс Беков автор романа, а не перевода. Заявление о переводе подаёт его автор или доверенное лицо.'},{id:'publ',t:'Издательство, у которого нет доверенности от Динары',why:'Без доверенности издательство не может подать заявление от имени автора перевода.'}],
+type:'proizv',typeWhy:'Перевод относится к производным произведениям (статья 7 Закона).',
+people:[{id:'dinara',nm:'Динара Омарова, перевела роман',au:1,miss:'Не указан автор перевода Динара Омарова.',ref:R.s2},{id:'bekov',nm:'Ильяс Беков, написал роман',why:'Ильяс Беков автор оригинального романа, а не перевода. Его права соблюдаются через авторский договор, но соавтором перевода он не является.',ref:R.s2},{id:'editor',nm:'Редактор издательства, вычитал текст',why:'Редактор оказал техническую помощь и соавтором не является.',ref:R.s3}],
+ben:'none',benWhy:'Неверно указана льгота: у Динары нет оснований для льготы.',
+req:["copy","contract"],opt:[]},
+{id:'relig',ic:'book-open',nm:'Книга религиозного содержания',who:'Нурлан Жаксылыков',role:'автор книги',
+brief:'Я лицо с инвалидностью II группы. Написал книгу религиозного содержания «Нравственные основы веры», это беседы для молодёжи, и закончил её 20 апреля 2026 года. Корректор Алия вычитала текст. Книга прошла религиоведческую экспертизу, заключение положительное. Хочу внести сведения о книге в Реестр.',
+title:'«Нравственные основы веры»',date:'20.04.2026',svc:'ap',app:'nurlan',applicant:'Нурлан Жаксылыков',
+apps:[{id:'nurlan',t:'Нурлан Жаксылыков, автор книги'},{id:'expert',t:'Эксперт, проводивший религиоведческую экспертизу',why:'Эксперт не автор книги и не доверенное лицо, поэтому подать заявление не может.'},{id:'print',t:'Типография, которая печатает книгу',why:'Типография не автор и не доверенное лицо автора, поэтому подать заявление не может.'}],
+type:'lit',typeWhy:'Книга является литературным произведением (статья 7 Закона). Религиозное содержание не меняет вид произведения, но требует заключения экспертизы.',
+people:[{id:'nurlan',nm:'Нурлан Жаксылыков, написал книгу',au:1,miss:'Не указан автор книги Нурлан Жаксылыков.',ref:R.s3},{id:'aliya',nm:'Алия, корректор',why:'Корректор оказала техническую помощь, поэтому соавтором не является.',ref:R.s3}],
+ben:'inv',benWhy:'Неверно указана льгота. Нурлан лицо с инвалидностью: по пункту 2 статьи 9-2 Закона ему положена льгота 95 процентов при приложении подтверждающего документа.',
+req:["copy","relig","lgota"],opt:[]},
+{id:'logo',ic:'coffee',nm:'Логотип кофейни',who:'Бауыржан',role:'владелец кофейни «Сарыарқа»',
+brief:'Дизайнер Камила нарисовала для моей кофейни логотип: стилизованную чашку и надпись «Сарыарқа». Логотип будет на вывеске, стаканчиках и упаковке. Хочу внести его в Реестр прав на объекты авторского права, чтобы никто больше не открыл кофейню с таким названием и знаком.',
+title:'Логотип кофейни «Сарыарқа»',date:'02.02.2026',svc:'tz',app:'owner',applicant:'Бауыржан',
+apps:[{id:'owner',t:'Бауыржан, владелец кофейни'},{id:'kamila',t:'Камила, дизайнер логотипа'}],
+type:'izo',people:[{id:'kamila',nm:'Камила, нарисовала логотип'},{id:'owner',nm:'Бауыржан, заказал логотип'}],ben:'none',req:[],opt:[],
+tzOk:'Логотип нужен, чтобы отличать услуги кофейни от услуг других кофеен. Обозначения, предназначенные для индивидуализации товаров и услуг, в Государственный реестр прав на объекты авторского права не вносятся: они охраняются как товарные знаки. Защитить название и знак от конкурентов поможет регистрация товарного знака, ей посвящена лекция № 8.',
+patWhy:'Патент выдают на изобретения, полезные модели и промышленные образцы. Логотип, который отличает услуги кофейни, охраняется как товарный знак.',
+refuse:'Обозначения, предназначенные для индивидуализации товаров и услуг, в Реестр не вносятся: логотип кофейни охраняется как товарный знак (лекция № 8). Вернитесь к шагу 1 и выберите подходящую услугу.'}
+];
+
+/* ---------- 3. Юридическая консультация ---------- */
+const KON=[
+{ic:'palette',who:'Сауле',role:'владелица гостиницы в Бурабае',
+msg:'Я купила на выставке картину местного художника с видом на озеро Боровое. Хочу напечатать её на открытках для гостей и на рекламном баннере гостиницы. Картина моя, я за неё заплатила. Нужно ли что-то ещё?',
+q1:{q:'Может ли Сауле печатать картину на открытках и баннере?',o:['Да: собственник картины может использовать её как угодно','Нет: без разрешения художника нельзя, она купила вещь, а не авторские права','Да, если указать имя художника на открытках','Да, если тираж не больше ста экземпляров'],a:1,why:'Авторское право не зависит от права собственности на материальный объект. Покупатель картины стал собственником холста и красок, но не приобрёл права тиражировать изображение на открытках или использовать его в рекламе без разрешения автора.',ref:R.s1b},
+q2:{q:'Какое правомочие художника затронет печать открыток и баннера?',o:['Право следования','Право на отзыв','Право на воспроизведение','Право доступа'],a:2,why:'Печать открыток и баннера означает изготовление экземпляров, то есть воспроизведение, исключительное имущественное право автора (статья 16 Закона). Право следования касается перепродажи оригинала, а право доступа позволяет автору требовать возможности воспроизвести свою картину.',ref:R.s4},
+model:'Сауле, картина принадлежит вам как вещь: вы можете повесить её в холле, подарить или продать. Но авторские права остались у художника, потому что право собственности на картину не переносит их на покупателя. Печать открыток и баннера является воспроизведением, исключительным правом автора (статья 16 Закона). Поэтому нужно письменное разрешение художника, то есть договор с ним о таком использовании. И учтите: если вы когда-нибудь перепродадите картину через аукцион или галерею, художник вправе получить 5 процентов от цены перепродажи (право следования, статья 17 Закона).',
+ck:['Объяснено, что право собственности на картину не переносит авторские права','Печать открыток и баннера названа воспроизведением, исключительным правом автора','Предложено получить письменное разрешение художника (договор)','Упомянуто право следования: 5 процентов при публичной перепродаже']},
+{ic:'code-xml',who:'Айдар',role:'директор ТОО «Дала Софт»',
+msg:'Наш программист Тимур два года назад по служебному заданию написал модуль учёта для нашей CRM. Месяц назад он уволился и теперь продаёт этот модуль другим компаниям: говорит, что он автор и имеет право. В трудовом договоре о правах на программы ничего не сказано. Кто прав?',
+q1:{q:'Как квалифицировать модуль и кому принадлежат права на него?',o:['Все права у Тимура, потому что он автор','Права принадлежат Тимуру и компании поровну','Это служебное произведение: имущественные права у компании, а Тимур остаётся автором','Все права, включая авторство, у компании'],a:2,why:'Модуль создан по служебному заданию, это служебное произведение (статья 14 Закона). Личные неимущественные права остаются у работника-автора, а исключительные имущественные права принадлежат работодателю, раз договор не предусматривает иного.',ref:R.s3},
+q2:{q:'Какие права сохраняются у Тимура?',o:['Право авторства и право на имя','Право на распространение модуля','Право на отзыв модуля из использования','Право на переработку модуля'],a:0,why:'За работником-автором сохраняются личные неимущественные права: право авторства и право на имя. Право на отзыв к служебным произведениям не применяется, а распространение и переработка являются имущественными правами работодателя.',ref:R.s4},
+model:'Айдар, модуль создан Тимуром по служебному заданию, поэтому это служебное произведение (статья 14 Закона). В договоре нет иного условия, значит исключительные имущественные права на модуль принадлежат вашей компании: только вы вправе его использовать, продавать и разрешать использование другим. Тимур остаётся автором: за ним сохраняются личные неимущественные права, право авторства и право на имя, но не право продавать модуль. Право на отзыв к служебным произведениям не применяется. При использовании модуля компания вправе указывать своё наименование. Способы защиты нарушенного права разбираются в отдельной лекции.',
+ck:['Модуль квалифицирован как служебное произведение (статья 14 Закона)','Сказано, что имущественные права принадлежат компании, так как договор не предусматривает иного','Сказано, что Тимур остаётся автором (право авторства и право на имя)','Объяснено, что продавать модуль Тимур не вправе']},
+{ic:'coffee',who:'Асель',role:'владелица кофейни в Шымкенте',
+msg:'Мы весь день включаем для гостей треки популярных исполнителей с моей личной подписки на стриминговый сервис. Пришло письмо от организации по коллективному управлению правами: требуют заключить договор и платить. Я ведь купила подписку! Обязана ли я платить?',
+q1:{q:'Обязана ли кофейня платить за музыку для гостей?',o:['Нет: подписка даёт право включать музыку где угодно','Нет: фоновая музыка является свободным использованием','Нет, если музыка звучит негромко','Да: это публичное исполнение, а личная подписка его не покрывает'],a:3,why:'Личная подписка рассчитана на личное прослушивание. Музыка для посетителей кафе является публичным исполнением. За публичное исполнение фонограмм, опубликованных в коммерческих целях, выплачивается вознаграждение (статья 39 Закона), а права авторов песен на публичное исполнение управляются через ОКУП (статья 43 Закона).',ref:R.s7},
+q2:{q:'Как делится вознаграждение за публичное исполнение коммерческих фонограмм, если иное не согласовано?',o:['40 процентов авторам, 30 исполнителям, 30 производителям фонограмм','Поровну между производителем фонограммы и исполнителем','Всё получает исполнитель','Всё получает стриминговый сервис'],a:1,why:'По статье 39 Закона вознаграждение собирается через организации по коллективному управлению и при отсутствии иного соглашения делится между производителем фонограммы и исполнителем поровну. Пропорция 40/30/30 относится к частному копированию по статье 26.',ref:R.s7},
+model:'Асель, подписка на стриминговый сервис оформлена на вас лично и рассчитана на личное прослушивание. Когда музыка звучит для гостей кофейни, это публичное исполнение. Для фонограмм, опубликованных в коммерческих целях, закон не требует согласия каждого исполнителя и студии, но обязывает выплачивать вознаграждение (статья 39 Закона). Оно собирается через организации по коллективному управлению правами и делится между производителем фонограммы и исполнителем поровну. Права авторов песен на публичное исполнение тоже управляются через ОКУП (статья 43 Закона). Договор заключается через Единую цифровую платформу на одинаковых для всех пользователей одной категории условиях, и ОКУП не вправе без достаточных оснований отказать вам. Рекомендую заключить договор и платить вознаграждение.',
+ck:['Объяснено, что музыка для гостей является публичным исполнением, а подписка рассчитана на личное использование','Указана статья 39: согласие не нужно, но вознаграждение обязательно','Названа ОКУП и договор через Единую цифровую платформу','Упомянуто деление вознаграждения поровну между производителем фонограммы и исполнителем','Учтены права авторов песен (статья 43 Закона)']},
+{ic:'graduation-cap',who:'Данияр',role:'студент четвёртого курса',
+msg:'Пишу дипломную работу. Хочу привести в ней цитату на полторы страницы из учебника, с указанием автора и источника. А ещё одногруппники просят отсканировать этот учебник целиком и скинуть в общий чат, чтобы все готовились к экзамену. Так можно?',
+q1:{q:'Как оценить два действия Данияра?',o:['Цитата в оправданном объёме с указанием автора и источника допустима, а сканировать учебник целиком нельзя','Оба допустимы: цели учебные','Оба запрещены без согласия автора','Цитировать можно только с выплатой вознаграждения, а сканировать можно'],a:0,why:'Цитирование в научных и учебных целях допускается без согласия и без вознаграждения, в объёме, оправданном целью, с указанием автора и источника. Репродуцирование книг полностью запрещено даже в личных целях (статья 18 Закона).',ref:R.s6},
+q2:{q:'Что вправе копировать для занятий организации образования и библиотеки без согласия автора?',o:['Любые книги целиком, если обучение бесплатное','Отдельные статьи, малообъёмные произведения и короткие отрывки','Любые материалы, если указан автор','Ничего'],a:1,why:'Организации образования и библиотеки вправе копировать отдельные статьи, малообъёмные произведения и короткие отрывки из письменных произведений для экзаменов, аудиторных занятий и самостоятельной подготовки (статьи 19, 20 Закона). Целые книги к ним не относятся.',ref:R.s6},
+model:'Данияр, цитату в дипломной работе приводить можно без согласия автора и без выплаты вознаграждения: это цитирование в научных и учебных целях. Условия такие: объём должен быть оправдан целью цитирования, а имя автора и источник указываются обязательно. Полторы страницы допустимы, если без такого объёма не обойтись для анализа. А вот отсканировать учебник целиком нельзя даже для себя: закон прямо запрещает репродуцирование книг полностью (статья 18 Закона), а рассылка скана одногруппникам тем более выходит за рамки личного использования. Законные варианты: взять учебник в библиотеке или попросить университет подготовить копии отдельных коротких отрывков для занятий (статьи 19, 20 Закона).',
+ck:['Сказано, что цитирование допустимо без согласия и без вознаграждения','Названы условия цитирования: оправданный объём, имя автора и источник','Объяснено, что сканировать книгу целиком нельзя даже в личных целях (статья 18 Закона)','Предложен законный вариант: библиотека или копии коротких отрывков для занятий']},
+{ic:'video',who:'Мирас',role:'блогер',
+msg:'Я снял ролик о путешествии по Чарынскому каньону и наложил на него целиком популярную песню казахстанской группы. Ролик монетизирован. В описании я указал исполнителя и название песни. Этого ведь достаточно?',
+q1:{q:'Достаточно ли указать исполнителя и название песни?',o:['Да: указание автора делает использование законным','Да: это цитирование','Нет: нужно разрешение правообладателей песни и фонограммы','Да, если доход от ролика небольшой'],a:2,why:'Указание имени не заменяет разрешения. Песня звучит целиком как фон: это не цитирование в научных, полемических или информационных целях и не объём, оправданный целью цитирования. Для размещения ролика нужно разрешение авторов песни и обладателей смежных прав на исполнение и фонограмму.',ref:R.s6},
+q2:{q:'Какое исключительное право используется, когда ролик размещён в интернете в интерактивном режиме?',o:['Право на обнародование','Право следования','Право доступа','Право на доведение до всеобщего сведения'],a:3,why:'Размещение в сети Интернет в интерактивном режиме лекция называет доведением до всеобщего сведения (статья 16 Закона). Такое же право есть у исполнителя и производителя фонограммы (статьи 37, 38 Закона).',ref:R.s4},
+model:'Мирас, указание исполнителя и названия песни не делает использование законным: имя автора указывают и при свободном использовании, но оно не заменяет разрешения. Песня звучит в ролике целиком как фон, поэтому это не цитирование: цитирование допускается в научных, критических, информационных целях и в объёме, оправданном целью. Публикуя ролик, вы воспроизводите песню и доводите её до всеобщего сведения. На это нужно разрешение авторов музыки и текста, а также обладателей смежных прав, исполнителей и производителя фонограммы. Варианты: получить лицензию у правообладателей, взять музыку, которую правообладатели разрешили использовать, или заменить трек.',
+ck:['Объяснено, что указание имени не заменяет разрешения','Объяснено, почему это не цитирование','Названо право на доведение до всеобщего сведения','Учтены и авторы песни, и обладатели смежных прав (исполнители, производитель фонограммы)','Предложен законный выход: лицензия или замена трека']}
+];
+
+/* ---------- Тест по лекции: банк из 30 вопросов, первый вариант верный ---------- */
+const BANK=[
+{s:1,ic:'lightbulb',q:'Каким двум критериям должен отвечать результат творческой деятельности, чтобы стать объектом авторского права (статья 6 Закона)?',o:['Творческий характер труда (оригинальность) и объективная форма выражения','Новизна и промышленная применимость','Государственная регистрация и знак охраны ©','Художественная ценность и обнародование'],why:'Статья 6 Закона называет два обязательных критерия: творческий характер труда и объективную форму выражения. Новизна и промышленная применимость относятся к патентному праву, регистрация не требуется, а художественное достоинство юридического значения не имеет.',ref:R.s1},
+{s:1,ic:'camera',q:'Два фотографа независимо друг от друга и без заимствования сняли один и тот же памятник с близкого ракурса. Чьи фотографии охраняются?',o:['Обе: каждая является самостоятельным объектом авторского права','Только та, что снята первой','Ни одна: сюжет у них общий','Только та, сведения о которой первыми внесены в Реестр'],why:'Для авторского права достаточно субъективной новизны, то есть оригинальности формы выражения. Если два автора без заимствования создали схожие произведения, оба признаются самостоятельными объектами охраны. Мировая новизна требуется только в патентном праве.',ref:R.s1},
+{s:1,ic:'palette',q:'Охраняются ли авторским правом детский рисунок и рекламный текст?',o:['Да: назначение и художественное достоинство произведения значения не имеют','Нет: охраняются только произведения, имеющие художественную ценность','Охраняется только рекламный текст, потому что он приносит доход','Только после внесения сведений о них в Реестр'],why:'Равной охраной пользуются и выдающиеся труды, и детские рисунки, рекламные тексты, любительские фотографии. Значение имеют только творческий характер и объективная форма выражения.',ref:R.s1},
+{s:1,ic:'music',q:'Композитор придумал мелодию, но не записал её и никому не исполнял. Возникла ли правовая охрана?',o:['Нет: пока замысел существует только в сознании автора, охрана не возникает','Да: авторское право возникает с момента появления замысла','Да, если композитор докажет, что придумал мелодию первым','Да, но только после внесения сведений в Реестр'],why:'Охраняется только произведение в объективной форме, доступной для восприятия третьими лицами: письменной, устной, в звуко- или видеозаписи и других формах. Мелодия, которая существует лишь в сознании композитора, охраны не получает.',ref:R.s1},
+{s:2,ic:'scroll-text',q:'Что из перечисленного не является объектом авторского права (статья 8 Закона)?',o:['Текст закона или судебного решения','Компьютерная программа','Перевод романа','Фотография, сделанная любителем'],why:'Официальные документы (законы, судебные решения, иные тексты законодательного, административного, судебного и дипломатического характера) и их официальные переводы не являются объектами авторского права в силу публичного характера.',ref:R.s2},
+{s:2,ic:'library',q:'Каков перечень объектов авторского права в статье 7 Закона?',o:['Открытый: охраняются и произведения, прямо не названные в нём','Исчерпывающий: охраняются только названные виды произведений','Его ежегодно утверждает Министерство юстиции','Он совпадает с перечнем произведений, внесённых в Реестр'],why:'Перечень объектов в статье 7 Закона является открытым. Исчерпывающим является перечень статьи 8: результаты, которые объектами авторского права не являются.',ref:R.s2},
+{s:2,ic:'languages',q:'Студентка перевела роман на казахский язык. Что представляет собой перевод?',o:['Производное произведение: оно охраняется, но использовать его можно при соблюдении прав автора романа','Составное произведение','Не объект авторского права: это лишь копия чужого текста','Служебное произведение'],why:'Переводы, обработки, аннотации, инсценировки, аранжировки относятся к производным произведениям (статья 7 Закона). Они охраняются, но правомерно использовать их можно только при соблюдении прав автора первоначального произведения.',ref:R.s2},
+{s:2,ic:'book-open',q:'Казахская народная сказка, автора которой установить невозможно, является…',o:['Произведением народного творчества, которое не является объектом авторского права','Объектом авторского права, который охраняется 70 лет после публикации','Объектом, права на который принадлежат государству','Составным произведением'],why:'Статья 8 Закона относит произведения народного творчества (фольклор: сказки, песни, кюи, пословицы) к результатам, не являющимся объектами авторского права: они создавались коллективно на протяжении поколений.',ref:R.s2},
+{s:3,ic:'building-2',q:'Может ли юридическое лицо быть автором произведения?',o:['Нет: автор всегда физическое лицо, а юридическое лицо может быть только правообладателем','Да, если произведение создано его работниками','Да, если оно заказало и оплатило произведение','Да, если сведения о нём внесены в Реестр как об авторе'],why:'Автор является физическим лицом, творческим трудом которого создано произведение. Юридические лица ни при каких обстоятельствах не признаются авторами: они приобретают имущественные права по закону (например, как работодатели) или по договору.',ref:R.s3},
+{s:3,ic:'users',q:'Над книгой работали два автора, редактор-корректор и спонсор издания. Кто соавторы книги?',o:['Только два автора','Все четверо','Авторы и редактор-корректор','Авторы и спонсор'],why:'Соавторство возникает из совместного творческого труда (статья 10 Закона). Лица, оказавшие техническую, организационную, консультационную или материальную помощь, например корректор или спонсор, соавторами не признаются.',ref:R.s3c},
+{s:3,ic:'clapperboard',q:'Кто не входит в перечень соавторов аудиовизуального произведения (статья 13 Закона)?',o:['Актёр, сыгравший главную роль','Автор сценария','Режиссёр-постановщик','Композитор, написавший музыку специально для фильма'],why:'Перечень соавторов фильма исчерпывающий: автор сценария, композитор музыки, специально созданной для фильма, режиссёр-постановщик, оператор-постановщик и художник-постановщик. Актёр является исполнителем, то есть субъектом смежных прав.',ref:R.s3a},
+{s:3,ic:'briefcase',q:'Программист написал программу по служебному заданию. Кому принадлежат права, если договор не предусматривает иного?',o:['Личные неимущественные права программисту, исключительные имущественные работодателю','Все права программисту','Все права, включая право авторства, работодателю','Права делятся между ними поровну'],why:'Статья 14 Закона разделяет права на служебное произведение: личные неимущественные права всегда остаются за работником-автором, а исключительные имущественные по общему правилу принадлежат работодателю, если договором не предусмотрено иное.',ref:R.s3},
+{s:4,ic:'shield-check',q:'Какое из этих прав является личным неимущественным?',o:['Право на неприкосновенность произведения','Право на воспроизведение','Право на перевод','Право на доведение до всеобщего сведения'],why:'Личные неимущественные права (статья 15 Закона): право авторства, право на имя, право на неприкосновенность, право на обнародование и право на отзыв. Воспроизведение, перевод и доведение до всеобщего сведения являются имущественными правами (статья 16 Закона).',ref:R.s4},
+{s:4,ic:'pen-line',q:'Автор подписал с издательством договор, по которому он «отказывается от права авторства». Каковы последствия?',o:['Отказ ничтожен: личные неимущественные права неотчуждаемы','Право авторства перешло к издательству','Отказ действителен, если договор удостоверен нотариально','Отказ действует только в течение срока договора'],why:'Личные неимущественные права неразрывно связаны с личностью автора, неотчуждаемы, не передаются по договору и не наследуются. Любой отказ автора от этих прав ничтожен.',ref:R.s4},
+{s:4,ic:'gavel',q:'Художник продал свою картину, а через пять лет её перепродали на аукционе. Что положено автору?',o:['5 процентов от цены перепродажи (право следования)','Ничего: картина продана, права исчерпаны','Половина прибыли продавца','Право потребовать картину обратно'],why:'Право следования (статья 17 Закона) даёт автору право получать от продавца 5 процентов от перепродажной цены при каждой публичной перепродаже оригинала через аукцион, галерею, салон или магазин. Оно неотчуждаемо при жизни автора и переходит только к наследникам.',ref:R.s4},
+{s:4,ic:'hourglass',q:'Автор умер 20 мая 1960 года. До какой даты действует исключительное право на его произведения?',o:['До 31 декабря 2030 года','До 20 мая 2030 года','До 31 декабря 2031 года','До 20 мая 2010 года'],why:'Срок составляет семьдесят лет и считается с 1 января года, следующего за годом смерти автора (статья 28 Закона), то есть с 1 января 1961 года. Он истекает 31 декабря 2030 года, а с 1 января 2031 года произведения переходят в общественное достояние.',ref:R.s4t},
+{s:5,ic:'sparkles',q:'С какого момента возникает авторское право?',o:['С момента создания произведения в объективной форме','С момента внесения сведений в Реестр','С момента проставления знака ©','С момента первого опубликования'],why:'По статье 9 Закона авторское право возникает в силу самого факта создания произведения в объективной форме. Регистрация и иные формальности не требуются.',ref:R.s5},
+{s:5,ic:'copyright',q:'Какие элементы обязательны в знаке охраны авторского права?',o:['©, имя (наименование) обладателя исключительных прав и год первого опубликования','©, название произведения и год его создания','©, номер свидетельства и дата внесения в Реестр','©, имя автора и город издания'],why:'Знак охраны состоит из трёх обязательных элементов: латинской буквы «C» в окружности, имени или наименования обладателя исключительных прав и года первого опубликования произведения.',ref:R.s5z},
+{s:5,ic:'stamp',q:'Проверяет ли экспертная организация оригинальность произведения при внесении сведений в Реестр?',o:['Нет: внесение сведений носит заявительный (депонирующий) характер','Да: проводит экспертизу на плагиат','Да, но только для компьютерных программ','Да, если автор оплатит дополнительную услугу'],why:'Экспертная организация проверяет полноту документов, но не проводит экспертизу творческой оригинальности или отсутствия плагиата. Свидетельство фиксирует дату предъявления экземпляра, состав авторов и название объекта.',ref:R.s5r},
+{s:5,ic:'receipt',q:'Кому положена льгота 95 процентов от стоимости услуги по внесению сведений в Реестр?',o:['Несовершеннолетнему автору при приложении подтверждающих документов','Любому студенту','Любому автору компьютерной программы','Автору, который подаёт заявление повторно'],why:'По пункту 2 статьи 9-2 Закона льгота 95 процентов предоставляется участникам и ветеранам ВОВ, лицам с инвалидностью, одному из родителей лица с инвалидностью с детства, кандасам и несовершеннолетним при приложении подтверждающих документов.',ref:R.s5r},
+{s:6,ic:'scale',q:'Что из перечисленного не входит в «трёхступенчатый тест» (пункт 6 статьи 16 Закона)?',o:['Использование осуществляется без извлечения прибыли','Свободное использование допускается только в особых случаях','Оно не наносит ущерба нормальному использованию произведения','Оно не ущемляет необоснованным образом законные интересы автора'],why:'Трёхступенчатый тест: только особые случаи; нет ущерба нормальному использованию произведения; нет необоснованного ущемления законных интересов автора или правообладателя. Отсутствие дохода является условием лишь отдельных случаев свободного использования.',ref:R.s6t},
+{s:6,ic:'scan-line',q:'Что нельзя делать без согласия автора даже в личных целях?',o:['Отсканировать книгу полностью','Сделать одну архивную копию законно приобретённой программы','Переписать для себя стихотворение из правомерно опубликованного сборника','Скопировать на флешку для себя песню из правомерно обнародованного альбома'],why:'Статья 18 Закона разрешает воспроизведение в личных целях, но запрещает даже в них репродуцирование книг полностью и нотных текстов, воспроизведение архитектуры в форме зданий, баз данных и программ (кроме одной архивной копии и адаптации). Копирование музыки в личных целях разрешено с выплатой компенсационного вознаграждения изготовителями носителей (статья 26 Закона).',ref:R.s6},
+{s:6,ic:'smartphone',q:'Кто платит компенсационное вознаграждение за частное копирование музыки и фильмов (статья 26 Закона) и как оно делится?',o:['Изготовители и импортёры оборудования и носителей; 40 процентов авторам, 30 исполнителям, 30 производителям фонограмм','Граждане при каждом скачивании; всё получают авторы','Интернет-провайдеры; поровну между авторами и исполнителями','Магазины электроники; половина государству, половина авторам'],why:'Вознаграждение платят изготовители и импортёры смартфонов, компьютеров, флеш-накопителей и других носителей. РГП «НИИС» распределяет его: 40 процентов авторам, 30 процентов исполнителям и 30 процентов производителям фонограмм.',ref:R.s6k},
+{s:6,ic:'landmark',q:'Магазин снял рекламный ролик, где главным объектом кадра является скульптура в городском парке. Действует ли свобода панорамы?',o:['Нет: изображение является основным объектом и используется в коммерческих целях','Да: скульптура постоянно находится в открытом для посещения месте','Да, если указать имя скульптора','Да, если ролик длится меньше минуты'],why:'Свобода панорамы (статья 21 Закона) не действует, когда изображение произведения является основным объектом воспроизведения или используется в коммерческих целях.',ref:R.s6},
+{s:7,ic:'mic-vocal',q:'Кто из перечисленных не является субъектом смежных прав?',o:['Автор сценария фильма','Певица, исполняющая песню','Студия, впервые записавшая исполнение','Телеканал, передающий передачу в эфир'],why:'Субъекты смежных прав: исполнители, производители фонограмм и организации эфирного и кабельного вещания (статьи 34, 35 Закона). Автор сценария является субъектом авторского права: он соавтор аудиовизуального произведения.',ref:R.s7t},
+{s:7,ic:'coffee',q:'Кафе включает для посетителей коммерческие фонограммы. Что требуется по статье 39 Закона?',o:['Согласие не нужно, но нужно платить вознаграждение, которое делится поровну между производителем фонограммы и исполнителем','Письменное согласие каждого исполнителя','Ничего: это свободное использование','Внесение сведений о каждом треке в Реестр'],why:'Публичное исполнение фонограмм, опубликованных в коммерческих целях, допускается без согласия, но с выплатой вознаграждения через организации по коллективному управлению правами. Если иное не согласовано, оно делится поровну (50 на 50 процентов).',ref:R.s7},
+{s:7,ic:'disc-3',q:'Из каких элементов состоит знак охраны смежных прав?',o:['℗, имя (наименование) обладателя исключительных смежных прав и год первого опубликования фонограммы','©, имя исполнителя и год концерта','℗ и название фонограммы','®, наименование студии и номер записи'],why:'Знак охраны смежных прав состоит из латинской буквы «P» в окружности, имени или наименования обладателя исключительных смежных прав и года первого опубликования фонограммы.',ref:R.s7},
+{s:8,ic:'landmark',q:'Что такое организация по коллективному управлению правами (ОКУП)?',o:['Некоммерческая организация, которую создают сами правообладатели','Государственный орган при Министерстве юстиции','Коммерческая компания, которая покупает права у авторов','Специализированный суд по спорам об авторских правах'],why:'ОКУП создаётся обладателями авторских и смежных прав для осуществления их имущественных прав на коллективной основе. Закон запрещает ей заниматься коммерческой деятельностью и самой использовать полученные в управление объекты.',ref:R.s8},
+{s:8,ic:'percent',q:'Какую долю собранного вознаграждения ОКУП может удерживать на свои расходы и специальные фонды?',o:['Не более 30 процентов','Не более 50 процентов','Не более 5 процентов','Сколько решит общее собрание, без ограничений'],why:'ОКУП удерживает на покрытие фактических расходов по сбору, распределению и выплате вознаграждения, а также на специальные фонды не более 30 процентов от общей суммы собранного вознаграждения.',ref:R.s8},
+{s:8,ic:'calendar-days',q:'Как часто ОКУП обязана выплачивать вознаграждение казахстанским правообладателям?',o:['Не реже одного раза в квартал','Не реже одного раза в год','Один раз в два года, после аудита','Только по требованию правообладателя'],why:'Вознаграждение распределяется пропорционально фактическому использованию: казахстанским правообладателям не реже одного раза в квартал, иностранным организациям не реже одного раза в год.',ref:R.s8}
+];
+
+const SECS=[{id:'test',nm:'Тест'},{id:'prak',nm:'Практика'}];
+const TASKS=[
+{id:'test',sec:'test',nm:'Тест по лекции',ic:'list-checks'},
+{id:'srok',sec:'prak',nm:'Срок охраны',ic:'hourglass'},
+{id:'reestr',sec:'prak',nm:'Регистрация в Реестре',ic:'stamp'},
+{id:'konsult',sec:'prak',nm:'Юридическая консультация',ic:'messages-square'}
+];
+const secName=id=>SECS.find(x=>x.id===id).nm;
+// «Практика: задание 2 из 3»
+const partLbl=id=>{const t=TASKS.find(x=>x.id===id),g=TASKS.filter(x=>x.sec===t.sec);return `${secName(t.sec)}: задание ${g.indexOf(t)+1} из ${g.length}`};
+const VIEWS=[...TASKS.map(t=>t.id),'itogi'];
+const TOTAL=SROK.length+REG.length+KON.length*2+10;
+const KEY='pis-praktikum-l2-v1';
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const draw=(prev=[])=>{
+const all=BANK.map((b,i)=>i),notPrev=all.filter(i=>!prev.includes(i)),pick=[];
+for(let s=1;s<=8;s++){let c=notPrev.filter(i=>BANK[i].s===s);if(!c.length)c=all.filter(i=>BANK[i].s===s);pick.push(shuffle(c)[0])}
+let rest=notPrev.filter(i=>!pick.includes(i));if(rest.length<2)rest=all.filter(i=>!pick.includes(i));
+pick.push(...shuffle(rest).slice(0,2));
+pick.sort((a,b)=>BANK[a].s-BANK[b].s||a-b);
+return{set:pick,ord:pick.map(()=>shuffle([0,1,2,3])),ans:Array(10).fill(null),pos:0,fin:false};
+};
+const freshReg=()=>({st:1,f:{svc:null,app:null,type:null,au:[],ben:null,att:[],pay:null},tries:0,ok:false,errs:null,need:'',seen:[],recv:null,entry:null,kind:null});
+const fresh=()=>({v:'test',
+srok:{mode:'tasks',pos:0,ans:Array(SROK.length).fill(null),free:{k:'author',y:'',alive:false,co:['',''],coAlive:false,unpub:false}},
+reg:{pos:0,it:REG.map(freshReg)},
+kon:{pos:0,it:KON.map(k=>({a1:null,a2:null,txt:'',shown:false,ck:k.ck.map(()=>false)}))},
+test:{...draw(),hist:[]}});
+const valid=d=>{try{
+if(!d||typeof d!=='object'||!VIEWS.includes(d.v))return false;
+const k=d.srok;if(!k||!["tasks","free"].includes(k.mode)||!Number.isInteger(k.pos)||k.pos<0||k.pos>SROK.length||!Array.isArray(k.ans)||k.ans.length!==SROK.length||!k.free||!MODES.some(m=>m.k===k.free.k)||!Array.isArray(k.free.co))return false;
+const r=d.reg;if(!r||!Number.isInteger(r.pos)||r.pos<0||r.pos>REG.length||!Array.isArray(r.it)||r.it.length!==REG.length||!r.it.every(x=>x&&x.f&&Array.isArray(x.f.au)&&Array.isArray(x.f.att)&&Number.isInteger(x.st)&&x.st>=1&&x.st<=5&&Array.isArray(x.seen)))return false;
+const n=d.kon;if(!n||!Number.isInteger(n.pos)||n.pos<0||n.pos>KON.length||!Array.isArray(n.it)||n.it.length!==KON.length||!n.it.every((x,i)=>x&&typeof x.txt==='string'&&Array.isArray(x.ck)&&x.ck.length===KON[i].ck.length))return false;
+const t=d.test;if(!t||!Array.isArray(t.set)||t.set.length!==10||!t.set.every(i=>Number.isInteger(i)&&i>=0&&i<BANK.length)||!Array.isArray(t.ord)||t.ord.length!==10||!Array.isArray(t.ans)||t.ans.length!==10||!Number.isInteger(t.pos)||t.pos<0||t.pos>10||!Array.isArray(t.hist))return false;
+return true}catch(e){return false}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=fresh();
+
+const $=id=>document.getElementById(id);
+const main=$('main'),steps=$('steps');
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const refLine=r=>`<div class="ref">${ico('book-open-text')}<span>${r}</span></div>`;
+const fbBox=(good,ca,why,ref)=>`<div class="fb ${good?'ok':'bad'}" role="status"><div class="t">${ico(good?'check':'x','',2.2)}${good?'Верно':'Неверно'}</div>${good||!ca?'':`<p class="ca">Правильный ответ: ${ca}.</p>`}<p>${why}</p>${ref?refLine(ref):''}</div>`;
+const optBtns=(texts,order,ch,a,extra='')=>order.map((oi,k)=>{const done=ch!=null;const cls=!done?'':oi===a?' ok':oi===ch?' bad':' dim';const mk=done&&oi===a?ico('check','mk',2.2):done&&oi===ch?ico('x','mk',2.2):'';return `<button class="opt${cls}" type="button" data-o="${oi}"${extra}${done?' disabled':''}><span class="k" aria-hidden="true">${k+1}</span><span class="ot">${texts[oi]}</span>${mk}</button>`}).join('');
+const head=(t,c,p)=>`<div class="chead"><h2>${t}</h2><span class="cnt">${c}</span></div><div class="ptrack"><i style="width:${p*100}%"></i></div>`;
+const mistakeLi=(q,ya,ra,why,ref)=>`<li><p class="mq">${q}</p><p class="ya">${ico('x','',2.2)}<span>Ваш ответ: ${ya}</span></p><p class="ra">${ico('check','',2.2)}<span>Правильно: ${ra}</span></p><p class="mr">${why}</p>${refLine(ref)}</li>`;
+const verdict=(c,n)=>c===n?'Без единой ошибки. Отличная работа.':c>=Math.ceil(n*.75)?'Хороший результат. Ниже разбор ошибок.':'Стоит перечитать разделы, указанные ниже, и пройти задание ещё раз.';
+const nextTask=id=>{const k=TASKS.findIndex(t=>t.id===id);return TASKS[k+1]};
+const endActs=id=>{const nt=nextTask(id);return `<div class="acts">${nt?`<button class="btn" type="button" data-act="go" data-v="${nt.id}">${nt.nm}${ico('arrow-right','',2)}</button>`:`<button class="btn" type="button" data-act="go" data-v="itogi">Общий результат${ico('arrow-right','',2)}</button>`}<button class="btn ghost" type="button" data-act="redo" data-v="${id}">${ico('rotate-ccw','',2)}Пройти заново</button></div>`};
+
+/* ---------- статистика ---------- */
+const stSrok=()=>{const a=S.srok.ans;let n=0,c=0;SROK.forEach((p,i)=>{if(a[i]!=null){n++;if(a[i]===p.ev+70)c++}});return{n,c,len:SROK.length}};
+const stReg=()=>{const it=S.reg.it;const k=it.filter(x=>x.ok).length,f=it.filter(x=>x.ok&&x.tries===1).length,t=it.filter(x=>x.tries>0).length;return{k,f,t,len:REG.length}};
+const stKon=()=>{let n=0,c=0,ck=0,cl=0;S.kon.it.forEach((x,i)=>{const k=KON[i];if(x.a1!=null){n++;if(x.a1===k.q1.a)c++}if(x.a2!=null){n++;if(x.a2===k.q2.a)c++}if(x.shown){ck+=x.ck.filter(Boolean).length;cl+=x.ck.length}});return{n,c,ck,cl,len:KON.length*2}};
+const stTest=()=>{const t=S.test;let n=0,c=0;t.set.forEach((q,i)=>{if(t.ans[i]!=null){n++;if(t.ans[i]===0)c++}});return{n,c,len:10}};
+
+const renderSteps=()=>{
+const a=stSrok(),b=stReg(),k=stKon(),t=stTest();
+const info={
+srok:[a.n===a.len,a.n===0?'Не начато':a.n===a.len?`Готово: ${a.c} из ${a.len} верно`:`Решено ${a.n} из ${a.len}`],
+reestr:[b.k===b.len,b.t===0?'Не начато':b.k===b.len?`Готово: с первой попытки ${b.f} из ${b.len}`:`Принято заявлений: ${b.k} из ${b.len}`],
+konsult:[k.n===k.len,k.n===0?'Не начато':k.n===k.len?`Готово: ${k.c} из ${k.len} верно`:`Ответов: ${k.n} из ${k.len}`],
+test:[t.n===t.len,t.n===0?'Не начато':t.n===t.len?`Готово: ${t.c} из ${t.len} верно`:`Отвечено ${t.n} из ${t.len}`]};
+const n=a.n+b.k+k.n+t.n,c=a.c+b.f+k.c+t.c;
+steps.innerHTML=SECS.map(g=>`<p class="grp">${g.nm}</p>`+TASKS.filter(x=>x.sec===g.id).map(x=>{const [done,st]=info[x.id];return `<button class="step${done?' done':''}" type="button" data-v="${x.id}" aria-current="${S.v===x.id}">${ico(x.ic)}<span><span class="nm">${x.nm}</span><span class="st">${st}</span></span></button>`}).join('')).join('')
++`<button class="step${n===TOTAL?' done':''}" type="button" data-v="itogi" aria-current="${S.v==='itogi'}">${ico('award')}<span><span class="nm">Общий результат</span><span class="st">${n?`Верно ${c} из ${TOTAL}`:'Появится после ответов'}</span></span></button>`;
+$('cnt').textContent=`Ответов: ${n} из ${TOTAL}`;
+$('trk').style.width=(n/TOTAL*100)+'%';
+const ac=steps.querySelector('[aria-current="true"]');
+if(ac&&steps.scrollWidth>steps.clientWidth){const pv=ac.previousElementSibling,el=pv&&pv.matches('.grp')?pv:ac;steps.scrollLeft=Math.max(0,el.offsetLeft-16)}
+};
+
+/* ---------- 1. срок охраны ---------- */
+const timeline=(ev,lab)=>`<div class="tl" aria-hidden="true"><ol><li><b>${ev}</b>${lab}</li><li class="t0"><b>1.01.${ev+1}</b>начало отсчёта<em>70 лет</em></li><li><b>31.12.${ev+70}</b>последний день охраны</li><li class="pd"><b>1.01.${ev+71}</b>общественное достояние</li></ol></div>`;
+const segSrok=()=>`<div class="seg" role="group" aria-label="Режим"><button type="button" data-act="mode" data-m="tasks" aria-pressed="${S.srok.mode==='tasks'}">Задачи</button><button type="button" data-act="mode" data-m="free" aria-pressed="${S.srok.mode==='free'}">Свободный расчёт</button></div>`;
+const viewSrokTask=i=>{
+const p=SROK[i],ch=S.srok.ans[i],done=ch!=null,good=ch===p.ev+70,t=stSrok(),last=i+1>=SROK.length;
+const input=done?'':`<label class="lab" for="yin">Последний год охраны</label><div class="yr"><input class="yin" id="yin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Год" aria-describedby="yneed"><button class="btn" type="button" data-act="check">${ico('check','',2)}Проверить</button></div><p class="need" id="yneed" hidden>Введите год четырьмя цифрами.</p>`;
+const fb=done?`<div class="fb ${good?'ok':'bad'}" role="status"><div class="t">${ico(good?'check':'x','',2.2)}${good?'Верно':`Неверно: вы ответили ${ch}`}</div>${good?'':`<p class="ca">Правильный ответ: до 31 декабря ${p.ev+70} года.</p>`}<p>${p.why}</p>${timeline(p.ev,p.lab)}${refLine(p.ref)}</div>`:'';
+const acts=(done||i>0)?`<div class="acts">${done?`<button class="btn" type="button" data-act="next">${last?'Итоги задания':'Дальше'}${ico('arrow-right','',2)}</button>`:''}${i>0?`<button class="btn ghost" type="button" data-act="prev">${ico('arrow-left','',2)}Назад</button>`:''}</div>`:'';
+return head('Калькулятор срока охраны',`Задача ${i+1} из ${SROK.length}`,t.n/t.len)+segSrok()+`<p class="hint">Определите последний год, в течение которого действует исключительное право. Срок считается с 1 января года, следующего за годом смерти автора или другого юридического факта (Фиг. 6 в лекции).</p><div class="item"><div class="pic">${ico(p.ic,'',1.1)}</div><p class="q">${p.q}</p></div>${input}${fb}${acts}`;
+};
+const viewSrokSum=()=>{
+const t=stSrok(),a=S.srok.ans;
+const wrong=SROK.map((p,i)=>[p,a[i]]).filter(([p,ch])=>ch!=null&&ch!==p.ev+70);
+return head('Калькулятор срока охраны',`${partLbl('srok')} выполнено`,1)+segSrok()+`<p class="big">${t.c}<span> из ${t.len} верно</span></p><p class="hint">${verdict(t.c,t.len)} Попробуйте и свободный расчёт: введите год смерти любимого писателя или композитора.</p>${wrong.length?`<h3>Разбор ошибок</h3><ul class="mist">${wrong.map(([p,ch])=>mistakeLi(p.q,ch,`до 31 декабря ${p.ev+70} года`,p.why,p.ref)).join('')}</ul>`:''}<div class="acts"><button class="btn" type="button" data-act="mode" data-m="free">${ico('calculator','',2)}Свободный расчёт</button></div>${endActs('srok')}`;
+};
+const coRows=f=>f.co.map((y,j)=>`<div class="cor"><span>Соавтор ${j+1}</span><input class="yin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Год" value="${esc(y)}" data-fy="co" data-j="${j}"${f.coAlive?' disabled':''} aria-label="Год смерти соавтора ${j+1}">${f.co.length>2?`<button class="xb" type="button" data-act="delco" data-j="${j}" aria-label="Убрать соавтора ${j+1}">${ico('x','',2)}</button>`:''}</div>`).join('');
+const viewSrokFree=()=>{
+const f=S.srok.free,m=MODES.find(x=>x.k===f.k);
+let fields='';
+if(f.k==='co')fields=`<span class="lab">${m.lab}</span><div class="cors">${coRows(f)}</div>${f.co.length<6?`<button class="lnk" type="button" data-act="addco">+ Добавить соавтора</button>`:''}<label class="ch" style="margin-top:6px"><input type="checkbox" data-fx="coAlive"${f.coAlive?' checked':''}><span>Кто-то из соавторов жив</span></label>`;
+else{const lab=f.k==='phono'&&f.unpub?'Год первой записи фонограммы':m.lab;
+fields=`<label class="lab" for="fy">${lab}</label><div class="yr"><input class="yin" id="fy" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Год" value="${esc(f.y)}" data-fy="y"${f.k==='author'&&f.alive?' disabled':''}></div>`
++(f.k==='author'?`<label class="ch" style="margin-top:10px"><input type="checkbox" data-fx="alive"${f.alive?' checked':''}><span>Автор жив</span></label>`:'')
++(f.k==='phono'?`<label class="ch" style="margin-top:10px"><input type="checkbox" data-fx="unpub"${f.unpub?' checked':''}><span>Фонограмма не опубликована</span></label>`:'')}
+return head('Калькулятор срока охраны','Свободный расчёт',1)+segSrok()+`<p class="hint">Выберите, чьи права нужно рассчитать, и введите год. Калькулятор применяет правила статей 28 и 42 Закона, изложенные в лекции.</p><fieldset class="fld"><legend>Чьи права?</legend><div class="chs c3">${MODES.map(x=>`<label class="ch"><input type="radio" name="fmode" value="${x.k}"${x.k===f.k?' checked':''}><span>${x.nm}</span></label>`).join('')}</div></fieldset><div>${fields}</div><div id="fres" role="status" aria-live="polite"></div><p class="note">Особые случаи статьи 28 Закона калькулятор не считает: произведение впервые выпущено в свет в течение 30 лет после смерти автора (тогда срок составляет 70 лет после выпуска) и автор репрессирован и реабилитирован посмертно (срок действует с 1 января года, следующего за годом реабилитации).</p>`;
+};
+const yearOk=s=>/^\d{4}$/.test(String(s).trim())&&+s>=1800&&+s<=CY;
+const freeResult=()=>{
+const f=S.srok.free,m=MODES.find(x=>x.k===f.k);
+if(f.k==='author'&&f.alive)return `<div class="res"><p class="rt">Право действует</p><p>Пока автор жив, исключительное право действует. После его смерти срок составит семьдесят лет, считая с 1 января года, следующего за годом смерти.</p><p class="note">${m.note}</p></div>`;
+if(f.k==='co'&&f.coAlive)return `<div class="res"><p class="rt">Право действует</p><p>Пока жив хотя бы один из соавторов, исключительное право действует. Семьдесят лет начнут отсчитываться с 1 января года, следующего за годом смерти последнего из них.</p><p class="note">${m.note}</p></div>`;
+let ev;
+if(f.k==='co'){const ys=f.co.map(y=>String(y).trim());if(ys.some(y=>!y))return `<p class="note">Введите год смерти каждого соавтора или уберите лишнюю строку.</p>`;if(!ys.every(yearOk))return `<p class="need">Введите годы четырьмя цифрами, от 1800 до ${CY}.</p>`;ev=Math.max(...ys.map(Number))}
+else{const y=String(f.y).trim();if(!y)return `<p class="note">Введите год, и здесь появится расчёт.</p>`;if(!yearOk(y))return `<p class="need">Введите год четырьмя цифрами, от 1800 до ${CY}.</p>`;ev=+y}
+const e=ev+70,lab=f.k==='phono'&&f.unpub?'первая запись':m.ev;
+const now=CY<=e?`Сейчас, в ${CY} году, права действуют${CY===e?': это последний год охраны':`, последний год охраны ${e}`}.`:`Сейчас права уже не действуют: с 1 января ${e+1} года объект находится в общественном достоянии.`;
+return `<div class="res"><p class="rt">До 31 декабря ${e} года</p><p>Срок 70 лет: с 1 января ${ev+1} года по 31 декабря ${e} года. С 1 января ${e+1} года наступает общественное достояние.</p>${timeline(ev,lab)}<p class="now">${now}</p><p class="note">${m.note}</p></div>`;
+};
+const updFree=()=>{const r=$('fres');if(r)r.innerHTML=freeResult()};
+const viewSrok=()=>S.srok.mode==='free'?viewSrokFree():S.srok.pos>=SROK.length?viewSrokSum():viewSrokTask(S.srok.pos);
+
+/* ---------- 2. реестр ---------- */
+const DOW=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ru=s=>{const d=fromIso(s);return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+const nextWork=d=>{const x=new Date(d);do{x.setDate(x.getDate()+1)}while(x.getDay()===0||x.getDay()===6);return x};
+const tName=(L,id)=>(L.find(x=>x.id===id)||{}).t||'не указано';
+const radios=(name,L,val,cols='')=>`<div class="chs${cols?' '+cols:''}">${L.map(x=>`<label class="ch"><input type="radio" name="${name}" value="${x.id}" data-f="${name}"${x.id===val?' checked':''}><span>${x.t}</span></label>`).join('')}</div>`;
+const checks=(name,L,vals,key='t')=>`<div class="chs">${L.map(x=>`<label class="ch"><input type="checkbox" value="${x.id}" data-f="${name}"${vals.includes(x.id)?' checked':''}><span>${x[key]}</span></label>`).join('')}</div>`;
+const checkReg=(sc,f)=>{
+if(sc.svc==='tz')return[{st:1,m:sc.refuse,ref:R.s5r}];
+const E=[];
+if(f.app!==sc.app){const a=sc.apps.find(x=>x.id===f.app);E.push({st:1,m:a&&a.why||'Заявитель выбран неверно.',ref:R.s5r})}
+if(f.type!==sc.type)E.push({st:2,m:`Вид произведения указан неверно. ${sc.typeWhy}`,ref:R.s2});
+sc.people.forEach(p=>{const has=f.au.includes(p.id);if(p.au&&!has)E.push({st:2,m:p.miss,ref:p.ref});if(!p.au&&has)E.push({st:2,m:p.why,ref:p.ref})});
+if(f.ben!==sc.ben)E.push({st:2,m:sc.benWhy,ref:R.s5r});
+ATT.forEach(d=>{const has=f.att.includes(d.id),req=sc.req.includes(d.id),opt=sc.opt.includes(d.id);if(req&&!has)E.push({st:3,m:d.miss,ref:R.s5r});if(!req&&!opt&&has)E.push({st:3,m:d.extra||`Документ «${d.t}» для этого заявления не требуется.`,ref:R.s5r})});
+const pay=sc.ben==='none'?'full':'disc';
+if(f.pay!==pay)E.push({st:4,m:pay==='disc'?'Неверная сумма оплаты: заявитель вправе на льготу, поэтому оплачивается 5 процентов стоимости услуги.':'Неверная сумма оплаты: оснований для льготы нет, поэтому оплачивается полная стоимость услуги.',ref:R.s5r});
+return E;
+};
+const remember=(it,E)=>{E.forEach(e=>{if(!it.seen.some(s=>s.m===e.m))it.seen.push({m:e.m,ref:e.ref})})};
+const errBox=it=>it.errs&&it.errs.length?`<div class="errs" role="alert"><div class="t">${ico('circle-alert','',2)}${it.kind==='svc'?'Эта услуга не подходит':'В приёме заявления отказано'}</div><ul>${it.errs.map(e=>`<li>${e.m}</li>`).join('')}</ul>${it.kind==='svc'?'':`<div class="acts"><button class="btn ghost" type="button" data-act="fix">${ico('pen-line','',2)}Исправить заявление</button></div>`}</div>`:'';
+const wizBar=st=>`<ol class="wiz">${WIZ.map((w,j)=>`<li class="${j+1<st?'dn':j+1===st?'on':''}"><b>${j+1}</b><span>${w}</span></li>`).join('')}</ol><p class="wnow">Шаг ${st} из 5. ${WIZ[st-1]}</p>`;
+const certBox=(sc,it,i)=>{
+const au=sc.people.filter(p=>p.au).map(p=>p.nm.split(',')[0]).join(', ');
+return `<div class="cert" id="cert"><div class="wm" aria-hidden="true">УЧЕБНЫЙ ОБРАЗЕЦ</div><p class="c-top">Учебный образец · не является документом</p><h3>СВИДЕТЕЛЬСТВО</h3><p class="c-sub">о внесении сведений в Государственный реестр прав на объекты, охраняемые авторским правом</p><dl><dt>Номер записи</dt><dd>УЧ-${it.recv.replace(/-/g,'').slice(2)}-${i+1}</dd><dt>Дата внесения сведений</dt><dd>${ru(it.entry)}</dd><dt>Вид объекта</dt><dd>${tName(TYPES,sc.type)}</dd><dt>Название</dt><dd>${sc.title}</dd><dt>${sc.people.filter(p=>p.au).length>1?'Авторы':'Автор'}</dt><dd>${au}</dd><dt>Дата создания</dt><dd>${sc.date}</dd><dt>Заявитель</dt><dd>${sc.applicant}</dd></dl><p class="c-note">Сведения внесены на основании заявления. Экспертиза произведения на оригинальность и отсутствие плагиата не проводилась. Сформировано в тренажёре к лекции № 2 учебного пособия «Право интеллектуальной собственности»; юридической силы не имеет.</p></div>`;
+};
+const viewRegCard=i=>{
+const sc=REG[i],it=S.reg.it[i],f=it.f,b=stReg(),last=i+1>=REG.length;
+const top=head('Регистрация в Реестре',`Заявление ${i+1} из ${REG.length}`,b.k/b.len)+`<p class="hint">Помогите клиенту подать электронное заявление о внесении сведений в Государственный реестр. Тренажёр повторяет пять шагов из лекции (Фиг. 8): ошибка в заявлении приведёт к отказу в приёме.</p><div class="case"><p class="who">${ico(sc.ic)}${sc.who}<span>${sc.role}</span></p><p class="m">${sc.brief}</p></div>`;
+const nav=(fw,lbl)=>`<div class="acts">${fw?`<button class="btn" type="button" data-act="wnext">${lbl||'Далее'}${ico('arrow-right','',2)}</button>`:''}${it.st>1?`<button class="btn ghost" type="button" data-act="wprev">${ico('arrow-left','',2)}Назад</button>`:''}</div>`;
+const need=it.need?`<p class="need" role="alert">${it.need}</p>`:'';
+let body='';
+if(it.st===1)body=`<p class="sig">${ico('key-round')}Вход выполнен с ЭЦП заявителя (в тренажёре ЭЦП не нужна).</p><fieldset class="fld"><legend>Какую услугу выбрать?</legend>${radios('svc',SVC,f.svc)}</fieldset><fieldset class="fld"><legend>Кто подаёт заявление?</legend>${radios('app',sc.apps,f.app)}</fieldset>${need}${nav(true)}`;
+else if(it.st===2)body=`<dl class="ro"><dt>Название</dt><dd>${sc.title}</dd><dt>Дата создания</dt><dd>${sc.date}</dd></dl><fieldset class="fld"><legend>Вид произведения (статья 7 Закона)</legend>${radios('type',TYPES,f.type,'c2')}</fieldset><fieldset class="fld"><legend>Авторы: отметьте всех, кого нужно указать</legend>${checks('au',sc.people,f.au,'nm')}</fieldset><fieldset class="fld"><legend>Льгота (пункт 2 статьи 9-2 Закона)</legend>${radios('ben',BEN,f.ben,'c2')}</fieldset>${need}${nav(true)}`;
+else if(it.st===3)body=`<fieldset class="fld"><legend>Что приложить к заявлению? Отметьте все обязательные документы</legend>${checks('att',ATT,f.att)}</fieldset>${need}${nav(true)}`;
+else if(it.st===4){const au=sc.people.filter(p=>f.au.includes(p.id)).map(p=>p.nm.split(',')[0]).join(', ')||'не указаны';const at=ATT.filter(d=>f.att.includes(d.id)).map(d=>d.t.split(':')[0]).join('; ')||'нет';
+body=`<dl class="ro"><dt>Услуга</dt><dd>${tName(SVC,f.svc)}</dd><dt>Заявитель</dt><dd>${tName(sc.apps,f.app)}</dd><dt>Название</dt><dd>${sc.title}</dd><dt>Вид</dt><dd>${tName(TYPES,f.type)}</dd><dt>Авторы</dt><dd>${au}</dd><dt>Льгота</dt><dd>${tName(BEN,f.ben)}</dd><dt>Приложения</dt><dd>${at}</dd></dl><fieldset class="fld"><legend>Оплата услуги экспертной организации</legend>${radios('pay',PAY,f.pay)}</fieldset>${need}<div class="acts"><button class="btn" type="button" data-act="sign">${ico('key-round','',2)}Подписать ЭЦП и отправить</button><button class="btn ghost" type="button" data-act="wprev">${ico('arrow-left','',2)}Назад</button></div>`}
+else if(it.kind==='tz')body=`<div class="fb ok" role="status"><div class="t">${ico('check','',2.2)}Верно: сюда нужна регистрация товарного знака</div><p>${sc.tzOk}</p>${refLine(R.s5r)}</div>`;
+else body=`<div class="fb ok" role="status"><div class="t">${ico('check','',2.2)}Заявление принято${it.tries>1?`, попыток: ${it.tries}`:' с первой попытки'}</div><p>Заявление получено в ${DOW[fromIso(it.recv).getDay()]}, ${ru(it.recv)}. Сведения внесены в Реестр ${ru(it.entry)}: в течение одного рабочего дня, следующего за днём получения заявления. Подтверждение внесения сведений: электронное свидетельство, удостоверенное ЭЦП уполномоченного лица.</p>${refLine(R.s5r)}</div><h3>Учебное свидетельство</h3>${certBox(sc,it,i)}<div class="acts"><button class="btn ghost" type="button" data-act="print">${ico('printer','',2)}Распечатать свидетельство</button></div>`;
+const after=it.st===5?`<div class="acts"><button class="btn" type="button" data-act="rnext">${last?'Итоги задания':'Следующее заявление'}${ico('arrow-right','',2)}</button>${i>0?`<button class="btn ghost" type="button" data-act="rprev">${ico('arrow-left','',2)}Предыдущее</button>`:''}</div>`:(i>0&&it.st===1&&!it.tries?`<div class="acts"><button class="btn ghost" type="button" data-act="rprev">${ico('arrow-left','',2)}Предыдущее заявление</button></div>`:'');
+return top+`<div class="portal"><div class="ph">${ico('shield-check')}<span>Учебный тренажёр электронного заявления. Не является сервисом РГП «НИИС».</span></div><div class="pb">${wizBar(it.st)}${it.st<5?errBox(it):''}${body}</div></div>${after}`;
+};
+const viewRegSum=()=>{
+const b=stReg(),seen=[];S.reg.it.forEach(x=>x.seen.forEach(s=>{if(!seen.some(y=>y.m===s.m))seen.push(s)}));
+const rows=REG.map((sc,i)=>{const x=S.reg.it[i];return `<div class="row"><span class="rn">${ico(sc.ic)}${sc.nm}</span><span class="rv">${x.ok?(x.tries===1?'с первой попытки':`с ${x.tries}-й попытки`):x.tries?'не принято':'не начато'}</span></div>`}).join('');
+return head('Регистрация в Реестре',partLbl('reestr'),b.k/b.len)+`<p class="big">${b.f}<span> из ${b.len} с первой попытки</span></p><p class="hint">Принято заявлений: ${b.k} из ${b.len}. ${b.f===b.len?'Все заявления оформлены без ошибок.':'Ниже ошибки, из-за которых тренажёр отказывал в приёме.'}</p><div class="rows">${rows}</div>${seen.length?`<h3>Ошибки, которые встретились</h3><ul class="mist">${seen.map(s=>`<li><p class="mr" style="color:var(--ink)">${s.m}</p>${refLine(s.ref)}</li>`).join('')}</ul>`:''}${endActs('reestr')}`;
+};
+const viewReg=()=>S.reg.pos>=REG.length?viewRegSum():viewRegCard(S.reg.pos);
+
+/* ---------- 3. консультация ---------- */
+const viewKonCard=i=>{
+const k=KON[i],x=S.kon.it[i],t=stKon(),last=i+1>=KON.length;
+let h=head('Юридическая консультация',`Кейс ${i+1} из ${KON.length}`,t.n/t.len)+`<p class="hint">Клиент пишет юристу. Определите, как квалифицировать ситуацию, затем напишите ответ клиенту и сравните его с образцом.</p><div class="case"><p class="who">${ico(k.ic)}${k.who}<span>${k.role}</span></p><p class="m">${k.msg}</p></div>`;
+h+=`<div class="qb"><p class="qt">1. ${k.q1.q}</p><div class="opts" role="group" aria-label="Варианты ответа">${optBtns(k.q1.o,[0,1,2,3],x.a1,k.q1.a,' data-q="1"')}</div>${x.a1!=null?fbBox(x.a1===k.q1.a,k.q1.o[k.q1.a],k.q1.why,k.q1.ref):''}</div>`;
+if(x.a1!=null)h+=`<div class="qb"><p class="qt">2. ${k.q2.q}</p><div class="opts" role="group" aria-label="Варианты ответа">${optBtns(k.q2.o,[0,1,2,3],x.a2,k.q2.a,' data-q="2"')}</div>${x.a2!=null?fbBox(x.a2===k.q2.a,k.q2.o[k.q2.a],k.q2.why,k.q2.ref):''}</div>`;
+if(x.a2!=null){
+const len=x.txt.trim().length;
+h+=`<div class="qb"><label class="qt" for="kt" style="display:block">3. Напишите ответ клиенту</label><p class="hint">Три–пять предложений: что можно и что нельзя, на какую норму опереться, что делать дальше. Ответ сохранится только в этом браузере.</p><textarea id="kt" data-kt="1" placeholder="${esc(k.who)}, …">${esc(x.txt)}</textarea><p class="tc"><span id="tcn">${len}</span> знаков</p>`;
+if(!x.shown)h+=`<div class="acts"><button class="btn" type="button" data-act="show">${ico('file-check','',2)}<span id="shl">${len>=40?'Сравнить с образцом':'Показать образец ответа'}</span></button></div>`;
+else h+=`<div class="model"><p class="t">${ico('file-check','',2)}Образец ответа</p><p>${k.model}</p></div><fieldset class="fld cks"><legend>Что есть в вашем ответе? Отметьте</legend><div class="chs">${k.ck.map((c,j)=>`<label class="ch"><input type="checkbox" data-ck="${j}"${x.ck[j]?' checked':''}><span>${c}</span></label>`).join('')}</div></fieldset><p class="tc" id="ckn">Отмечено: ${x.ck.filter(Boolean).length} из ${x.ck.length}</p>`;
+h+=`</div>`;
+}
+const fin=x.a2!=null;
+if(fin||i>0)h+=`<div class="acts">${fin?`<button class="btn" type="button" data-act="knext">${last?'Итоги задания':'Следующий кейс'}${ico('arrow-right','',2)}</button>`:''}${i>0?`<button class="btn ghost" type="button" data-act="kprev">${ico('arrow-left','',2)}Назад</button>`:''}</div>`;
+return h;
+};
+const viewKonSum=()=>{
+const t=stKon(),wrong=[];
+KON.forEach((k,i)=>{const x=S.kon.it[i];[[k.q1,x.a1],[k.q2,x.a2]].forEach(([q,a])=>{if(a!=null&&a!==q.a)wrong.push(mistakeLi(q.q,q.o[a],q.o[q.a],q.why,q.ref))})});
+return head('Юридическая консультация',`${partLbl('konsult')} выполнено`,1)+`<p class="big">${t.c}<span> из ${t.len} верно</span></p><p class="hint">${verdict(t.c,t.len)}${t.cl?` Самопроверка ответов клиентам: отмечено ${t.ck} из ${t.cl} пунктов образца.`:''}</p>${wrong.length?`<h3>Разбор ошибок</h3><ul class="mist">${wrong.join('')}</ul>`:''}${endActs('konsult')}`;
+};
+const viewKon=()=>S.kon.pos>=KON.length?viewKonSum():viewKonCard(S.kon.pos);
+
+/* ---------- 4. тест ---------- */
+const viewTestCard=i=>{
+const t=S.test,q=BANK[t.set[i]],ch=t.ans[i],st=stTest(),last=i+1>=10;
+const fb=ch!=null?fbBox(ch===0,q.o[0],q.why,q.ref):'';
+const acts=(ch!=null||i>0)?`<div class="acts">${ch!=null?`<button class="btn" type="button" data-act="next">${last?'Итоги теста':'Дальше'}${ico('arrow-right','',2)}</button>`:''}${i>0?`<button class="btn ghost" type="button" data-act="prev">${ico('arrow-left','',2)}Назад</button>`:''}</div>`:'';
+return head('Тест по лекции',`Вопрос ${i+1} из 10`,st.n/st.len)+`<p class="hint">Десять вопросов по всей лекции, в каждом один верный ответ. Вопросы выбираются из банка в ${BANK.length} вопросов, поэтому каждая попытка немного отличается.</p><div class="item"><div class="pic">${ico(q.ic,'',1.1)}</div><p class="q">${q.q}</p></div><div class="opts" role="group" aria-label="Варианты ответа">${optBtns(q.o,t.ord[i],ch,0,' data-t="1"')}</div>${fb}${acts}`;
+};
+const viewTestSum=()=>{
+const t=S.test,st=stTest();
+if(!t.fin){t.fin=true;t.hist.push({c:st.c,at:Date.now()});save()}
+const best=Math.max(...t.hist.map(h=>h.c));
+const wrong=t.set.map((qi,i)=>[BANK[qi],t.ans[i]]).filter(([q,a])=>a!=null&&a!==0);
+return head('Тест по лекции','Тест завершён',1)+`<p class="big">${st.c}<span> из 10 верно</span></p><p class="hint">${verdict(st.c,10)} Попыток: ${t.hist.length}, лучший результат: ${best} из 10. В новом варианте будут другие вопросы из банка.</p>${wrong.length?`<h3>Разбор ошибок</h3><ul class="mist">${wrong.map(([q,a])=>mistakeLi(q.q,q.o[a],q.o[0],q.why,q.ref)).join('')}</ul>`:''}<div class="acts"><button class="btn" type="button" data-act="go" data-v="srok">Перейти к практике: ${TASKS.find(x=>x.id==='srok').nm}${ico('arrow-right','',2)}</button><button class="btn ghost" type="button" data-act="newtest">${ico('shuffle','',2)}Новый вариант теста</button></div>`;
+};
+const viewTest=()=>S.test.pos>=10?viewTestSum():viewTestCard(S.test.pos);
+
+/* ---------- итоги ---------- */
+const totals=()=>{
+const a=stSrok(),b=stReg(),k=stKon(),t=stTest();
+const n=a.n+b.k+k.n+t.n,c=a.c+b.f+k.c+t.c;
+const refs=new Map(),add=r=>refs.set(r,(refs.get(r)||0)+1);
+SROK.forEach((p,i)=>{const x=S.srok.ans[i];if(x!=null&&x!==p.ev+70)add(p.ref)});
+S.reg.it.forEach(x=>x.seen.forEach(s=>add(s.ref)));
+KON.forEach((q,i)=>{const x=S.kon.it[i];if(x.a1!=null&&x.a1!==q.q1.a)add(q.q1.ref);if(x.a2!=null&&x.a2!==q.q2.a)add(q.q2.ref)});
+S.test.set.forEach((qi,i)=>{const x=S.test.ans[i];if(x!=null&&x!==0)add(BANK[qi].ref)});
+const val={test:[t.n?`${t.c} из ${t.len}`:'не начато',t.c/t.len],srok:[a.n?`${a.c} из ${a.len}`:'не начато',a.c/a.len],reestr:[b.t?`с первой попытки ${b.f} из ${b.len}`:'не начато',b.f/b.len],konsult:[k.n?`${k.c} из ${k.len}`:'не начато',k.c/k.len]};
+const sub={test:[t.c,t.len],prak:[a.c+b.f+k.c,a.len+b.len+k.len]};
+const left=a.n<a.len||b.k<b.len||k.n<k.len||t.n<t.len;
+const note=left?'Чтобы увидеть полный результат, закончите все задания. Засчитываются верные ответы в задачах, кейсах и тесте и заявления, принятые с первой попытки.':c===TOTAL?'Все ответы верны. Можно переходить к следующей лекции.':c>=Math.ceil(TOTAL*.75)?'Хороший результат. Повторите разделы из списка ниже.':'Перечитайте разделы из списка ниже и пройдите задания ещё раз.';
+const rl=[...refs.entries()].sort((x,y)=>y[1]-x[1]);
+return head('Общий результат','Лекция № 2',n/TOTAL)+`<p class="big">${c}<span> из ${TOTAL} верно</span></p><p class="hint">${note}${k.cl?` Самопроверка ответов клиентам: ${k.ck} из ${k.cl} пунктов образца.`:''}</p><div class="rows">${SECS.map(g=>`<p class="gh"><span>${g.nm}</span><span>верно ${sub[g.id][0]} из ${sub[g.id][1]}</span></p>`+TASKS.filter(x=>x.sec===g.id).map(x=>{const [v,p]=val[x.id];return `<div class="row"><span class="rn">${ico(x.ic)}${x.nm}</span><span class="rv">${v}</span><div class="rb"><i style="width:${p*100}%"></i></div></div>`}).join('')).join('')}</div>${rl.length?`<h3>Что повторить</h3><ul class="refs">${rl.map(([r,m])=>`<li>${ico('book-open-text')}<span>${r}<em>Ошибок по этому разделу: ${m}</em></span></li>`).join('')}</ul>`:''}<div class="acts"><button class="btn ghost" type="button" data-act="reset">${ico('rotate-ccw','',2)}<span>Начать всё заново</span></button></div>`;
+};
+
+const renderMain=anim=>{
+const v=S.v;
+main.innerHTML=v==='srok'?viewSrok():v==='reestr'?viewReg():v==='konsult'?viewKon():v==='test'?viewTest():totals();
+if(v==='srok'&&S.srok.mode==='free')updFree();
+if(anim&&!reduce){main.classList.remove('in');void main.offsetWidth;main.classList.add('in')}
+};
+const render=anim=>{
+renderSteps();renderMain(anim);
+if(anim){const r=main.getBoundingClientRect();if(r.top<0)main.scrollIntoView({block:'start'})}
+};
+const focusNext=()=>{const nx=main.querySelector('.acts [data-act="next"],.acts [data-act="knext"]');if(nx){const a=nx.closest('.acts');nx.focus({preventScroll:true});if(a)a.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}};
+
+const go=v=>{
+if(!VIEWS.includes(v))return;
+S.v=v;save();
+if(location.hash.slice(1)!==v)location.hash=v;else render(true);
+};
+const redo=id=>{
+if(id==='srok')S.srok={...S.srok,mode:'tasks',pos:0,ans:Array(SROK.length).fill(null)};
+else if(id==='reestr')S.reg={pos:0,it:REG.map(freshReg)};
+else if(id==='konsult')S.kon={pos:0,it:KON.map(k=>({a1:null,a2:null,txt:'',shown:false,ck:k.ck.map(()=>false)}))};
+else if(id==='test')S.test={...draw(S.test.set),hist:S.test.hist};
+save();go(id);render(true);
+};
+let armT=0;
+const resetAll=btn=>{
+const sp=btn.querySelector('span:last-child')||btn;
+if(btn.dataset.arm!=='1'){btn.dataset.arm='1';const old=sp.textContent;sp.textContent='Нажмите ещё раз, чтобы стереть все ответы';clearTimeout(armT);armT=setTimeout(()=>{btn.dataset.arm='';sp.textContent=old},4000);return}
+clearTimeout(armT);btn.dataset.arm='';sp.textContent='Начать всё заново';
+S=fresh();save();go('test');render(true);
+};
+
+/* срок: проверка ответа */
+const srokCheck=()=>{
+const i=S.srok.pos,inp=$('yin');if(!inp||S.srok.ans[i]!=null)return;
+const v=inp.value.trim();
+if(!/^\d{4}$/.test(v)){const n=$('yneed');if(n)n.hidden=false;inp.focus();return}
+S.srok.ans[i]=+v;save();renderSteps();renderMain(false);focusNext();
+};
+/* реестр: шаги */
+const regStep=dir=>{
+const i=S.reg.pos,sc=REG[i],it=S.reg.it[i],f=it.f;
+if(dir<0){it.need='';it.st=Math.max(1,it.st-1);save();render(true);return}
+let need='';
+if(it.st===1){if(!f.svc||!f.app)need='Выберите услугу и заявителя.'}
+else if(it.st===2){if(!f.type||!f.ben||!f.au.length)need='Укажите вид произведения, хотя бы одного автора и льготу.'}
+else if(it.st===3){if(!f.att.length)need='Отметьте приложения к заявлению.'}
+it.need=need;
+if(need){save();renderMain(false);const n=main.querySelector('.need');if(n)n.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});return}
+if(it.st===1&&f.svc!=='ap'){
+it.tries++;
+if(sc.svc==='tz'&&f.svc==='tz'){it.ok=true;it.kind='tz';it.errs=null;it.st=5}
+else{it.kind='svc';it.errs=[{st:1,m:sc.svc==='tz'?sc.patWhy:SVC_WHY,ref:R.s5r}];remember(it,it.errs)}
+save();render(false);return}
+if(it.st===1&&it.kind==='svc'){it.errs=null;it.kind=null}
+it.st++;save();render(true);
+};
+const regSign=()=>{
+const i=S.reg.pos,sc=REG[i],it=S.reg.it[i];
+if(!it.f.pay){it.need='Выберите вариант оплаты.';save();renderMain(false);return}
+it.need='';it.tries++;
+const E=checkReg(sc,it.f);
+if(E.length){it.errs=E;it.kind='ref';remember(it,E);save();render(false);const b=main.querySelector('.errs');if(b)b.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});return}
+const now=new Date();it.recv=iso(now);it.entry=iso(nextWork(now));it.ok=true;it.errs=null;it.kind='ok';it.st=5;
+save();render(true);
+};
+const regFix=()=>{const it=S.reg.it[S.reg.pos];if(!it.errs)return;it.st=Math.min(...it.errs.map(e=>e.st));save();render(true)};
+
+steps.addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(t)go(t.dataset.v)});
+main.addEventListener('click',e=>{
+const o=e.target.closest('.opt');
+if(o){if(o.disabled)return;const oi=+o.dataset.o;
+if(o.dataset.t){const t=S.test,i=t.pos;if(i<10&&t.ans[i]==null){t.ans[i]=oi;save();renderSteps();renderMain(false);focusNext()}}
+else if(o.dataset.q){const x=S.kon.it[S.kon.pos],q=o.dataset.q;if(q==='1'&&x.a1==null)x.a1=oi;else if(q==='2'&&x.a2==null)x.a2=oi;else return;save();renderSteps();renderMain(false);const fbs=main.querySelectorAll('.fb');const last=fbs[fbs.length-1];if(last)last.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+return}
+const a=e.target.closest('[data-act]');
+if(!a)return;
+const act=a.dataset.act;
+if(act==='go')go(a.dataset.v);
+else if(act==='redo')redo(a.dataset.v);
+else if(act==='reset')resetAll(a);
+else if(act==='mode'){S.srok.mode=a.dataset.m;save();renderMain(true)}
+else if(act==='check')srokCheck();
+else if(act==='next'||act==='prev'){const d=act==='next'?1:-1;if(S.v==='srok'){S.srok.pos=Math.max(0,Math.min(SROK.length,S.srok.pos+d))}else if(S.v==='test'){S.test.pos=Math.max(0,Math.min(10,S.test.pos+d))}save();render(true)}
+else if(act==='addco'){S.srok.free.co.push('');save();renderMain(false);const ins=main.querySelectorAll('[data-fy="co"]');if(ins.length)ins[ins.length-1].focus()}
+else if(act==='delco'){S.srok.free.co.splice(+a.dataset.j,1);save();renderMain(false)}
+else if(act==='wnext')regStep(1);
+else if(act==='wprev')regStep(-1);
+else if(act==='sign')regSign();
+else if(act==='fix')regFix();
+else if(act==='print'){document.body.classList.add('pc');try{window.print()}catch(err){}setTimeout(()=>document.body.classList.remove('pc'),1000)}
+else if(act==='rnext'||act==='rprev'){S.reg.pos=Math.max(0,Math.min(REG.length,S.reg.pos+(act==='rnext'?1:-1)));save();render(true)}
+else if(act==='knext'||act==='kprev'){S.kon.pos=Math.max(0,Math.min(KON.length,S.kon.pos+(act==='knext'?1:-1)));save();render(true)}
+else if(act==='show'){S.kon.it[S.kon.pos].shown=true;save();renderSteps();renderMain(false);const m=main.querySelector('.model');if(m)m.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+else if(act==='newtest'){S.test={...draw(S.test.set),hist:S.test.hist};save();render(true)}
+});
+main.addEventListener('change',e=>{
+const el=e.target;
+if(el.dataset.f&&S.v==='reestr'){const it=S.reg.it[S.reg.pos],k=el.dataset.f;
+if(el.type==='checkbox'){const s=new Set(it.f[k]);el.checked?s.add(el.value):s.delete(el.value);it.f[k]=[...s]}else it.f[k]=el.value;
+if(it.need){it.need='';const n=main.querySelector('.need');if(n)n.remove()}
+save();return}
+if(el.name==='fmode'){S.srok.free.k=el.value;save();renderMain(false);return}
+if(el.dataset.fx){S.srok.free[el.dataset.fx]=el.checked;save();renderMain(false);return}
+if(el.dataset.ck!=null&&S.v==='konsult'){const x=S.kon.it[S.kon.pos];x.ck[+el.dataset.ck]=el.checked;save();const c=$('ckn');if(c)c.textContent=`Отмечено: ${x.ck.filter(Boolean).length} из ${x.ck.length}`;return}
+});
+main.addEventListener('input',e=>{
+const el=e.target;
+if(el.dataset.kt){const x=S.kon.it[S.kon.pos];x.txt=el.value;save();const n=el.value.trim().length;const c=$('tcn');if(c)c.textContent=n;const s=$('shl');if(s)s.textContent=n>=40?'Сравнить с образцом':'Показать образец ответа';return}
+if(el.dataset.fy){const f=S.srok.free;const v=el.value.replace(/\D/g,'').slice(0,4);if(v!==el.value)el.value=v;if(el.dataset.fy==='co')f.co[+el.dataset.j]=v;else f.y=v;save();updFree();return}
+if(el.id==='yin'){const v=el.value.replace(/\D/g,'').slice(0,4);if(v!==el.value)el.value=v;const n=$('yneed');if(n)n.hidden=true}
+});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='yin'){e.preventDefault();srokCheck()}});
+$('reset').addEventListener('click',e=>resetAll(e.currentTarget));
+document.addEventListener('keydown',e=>{
+if(e.altKey||e.ctrlKey||e.metaKey)return;
+const tg=e.target,tn=tg&&tg.tagName;
+if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT')return;
+const onBtn=tn==='BUTTON';
+if(S.v==='test'&&S.test.pos<10){const t=S.test,i=t.pos,done=t.ans[i]!=null;
+if(!done&&/^[1-4]$/.test(e.key)){e.preventDefault();t.ans[i]=t.ord[i][+e.key-1];save();renderSteps();renderMain(false);focusNext()}
+else if(done&&(e.key==='ArrowRight'||(e.key==='Enter'&&!onBtn))){e.preventDefault();t.pos++;save();render(true)}
+else if(e.key==='ArrowLeft'&&i>0&&!(tg.closest&&tg.closest('.steps'))){e.preventDefault();t.pos--;save();render(true)}}
+else if(S.v==='konsult'&&S.kon.pos<KON.length&&/^[1-4]$/.test(e.key)){const x=S.kon.it[S.kon.pos],oi=+e.key-1;
+if(x.a1==null)x.a1=oi;else if(x.a2==null)x.a2=oi;else return;e.preventDefault();save();renderSteps();renderMain(false);const fbs=main.querySelectorAll('.fb');const last=fbs[fbs.length-1];if(last)last.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
+});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)){S.v=v;save()}render(true)});
+window.addEventListener('afterprint',()=>document.body.classList.remove('pc'));
+
+const start=d=>{
+const L=load();
+S=valid(d)?d:valid(L)?L:fresh();
+const h=location.hash.slice(1);
+if(VIEWS.includes(h))S.v=h;
+render(false);
+};
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+}
+</script>
+</body>
+</html>
